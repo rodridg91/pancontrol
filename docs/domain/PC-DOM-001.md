@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 1.0.0  
+**Versión:** 1.1.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -297,7 +297,37 @@ Más de determinada cantidad → venta por peso
 
 Las reglas concretas de cada modalidad serán definidas posteriormente a partir de los casos reales del negocio y no mediante entidades abstractas que no sean necesarias.
 
-### 4.7 Cliente
+### 4.7 Venta
+
+Venta representa una transacción comercial entre la Empresa y el comprador.
+
+En el MVP, cuando el comprador no está identificado, la operación se registra como una Venta de Mostrador.
+
+Una Venta es operada por un único Usuario, que queda registrado como responsable de la operación.
+
+Una Venta pertenece a una única Empresa.
+
+Una Venta registra los productos comercializados mediante uno o varios Detalles de Venta.
+
+Cada Detalle de Venta registra, como mínimo:
+
+- Producto comercializado.
+- Cantidad involucrada, expresada según corresponda a la modalidad de comercialización.
+- Modalidad mediante la cual se realizó la venta.
+- Precio aplicado en el momento de la operación.
+- Monto correspondiente al detalle de la venta.
+
+El precio aplicado y el monto registrado en una Venta constituyen valores históricos de la operación. Modificar posteriormente el precio o las condiciones comerciales del Producto no debe modificar una Venta ya registrada.
+
+El precio y el monto registrados en la operación pertenecen al contexto de la Venta y no constituyen el precio actual del Producto.
+
+La Venta registra además el Medio de Pago utilizado.
+
+La Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
+
+El monto total de la Venta corresponde a la operación registrada y se obtiene a partir de los montos de sus Detalles de Venta y de las reglas de pago que se definan posteriormente.
+
+### 4.8 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -305,7 +335,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.8 Venta de Mostrador
+### 4.9 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -315,13 +345,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.9 Historial comercial
+### 4.10 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.10 Comercialización
+### 4.11 Comercialización
 
 El dominio debe permitir representar, como mínimo:
 
@@ -334,7 +364,7 @@ El dominio debe permitir representar, como mínimo:
 
 No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
 
-### 4.11 Análisis
+### 4.12 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -355,6 +385,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
 10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
 11. Cómo se definirán las reglas comerciales de cada Modalidad de Comercialización sin introducir entidades innecesarias.
+12. Cómo se representará el Medio de Pago dentro de una Venta.
 
 ---
 
