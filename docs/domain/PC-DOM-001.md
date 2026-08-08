@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.8.0  
+**Versión:** 0.9.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -238,6 +238,10 @@ Una modalidad de venta por peso debe permitir que el comprador determine la oper
 Una modalidad de venta por unidad debe permitir que el comprador determine la operación a partir de la cantidad de unidades solicitadas.
 
 Una modalidad por unidad puede presentar condiciones diferentes según la cantidad, y una cantidad determinada puede provocar un cambio de modalidad, como ocurre cuando un producto pasa de venderse por unidad a venderse por peso.
+
+Actualmente, las condiciones comerciales reales identificadas en la panadería dependen de la cantidad solicitada. No se aplican actualmente ofertas o variaciones de precio por día de la semana, horario, fecha u otras circunstancias temporales.
+
+La arquitectura deberá permitir que futuras versiones incorporen otros criterios que puedan determinar condiciones comerciales, como día de la semana, horario, período de vigencia u otras reglas comerciales, sin que estos criterios formen parte de la funcionalidad del MVP.
 
 No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. El dominio deberá poder evolucionar en el futuro si aparecen nuevas modalidades, pero no se incorporarán modalidades hipotéticas al MVP.
 
