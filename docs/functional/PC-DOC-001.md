@@ -575,7 +575,7 @@ Establecer la visión, principios, alcance, arquitectura conceptual y metodolog�
 
 Estado actual:
 
-**En revisión para aprobación formal.**
+**APROBADO.**
 
 ## Checkpoint 1 – Modelo del Dominio
 
@@ -728,7 +728,7 @@ Los siguientes documentos serán creados durante los próximos checkpoints:
 
 | Código | Documento | Estado |
 |---|---|---|
-| PC-DOC-001 | Documento de Especificación Funcional | En revisión |
+| PC-DOC-001 | Documento de Especificación Funcional | APROBADO |
 | PC-DOM-001 | Modelo del Dominio | Pendiente |
 | PC-DB-001 | Modelo de Datos | Pendiente |
 | PC-API-001 | Especificación de API | Pendiente |
