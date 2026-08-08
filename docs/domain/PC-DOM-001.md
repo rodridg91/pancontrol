@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.6.0  
+**Versión:** 0.7.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -206,7 +206,19 @@ El cambio de Rol de un Usuario deberá poder registrarse históricamente para pr
 
 La definición concreta de los permisos y reglas de cada Rol se establecerá posteriormente, una vez que estén identificadas las acciones y capacidades del sistema.
 
-### 4.4 Cliente
+### 4.4 Producto
+
+Producto representa el bien comercializado por una Empresa.
+
+En el MVP, un Producto se comercializa dentro de la única Sucursal/establecimiento operativo de su Empresa.
+
+Un Producto posee un nombre que permite identificarlo dentro del catálogo de la Empresa.
+
+Cada Producto posee una Política Comercial, que define las condiciones bajo las cuales puede ser comercializado y determina la forma en que se establece su precio.
+
+El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización, modalidades de venta y condiciones de precio pertenecen al dominio de Política Comercial y Regla de Precio / Condición Comercial.
+
+### 4.5 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -214,7 +226,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.5 Venta de Mostrador
+### 4.6 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -224,13 +236,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.6 Historial comercial
+### 4.7 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.7 Comercialización
+### 4.8 Comercialización
 
 El dominio debe permitir representar:
 
@@ -241,7 +253,7 @@ El dominio debe permitir representar:
 - Ingreso de peso para obtener importe.
 - Ingreso de importe para obtener peso.
 
-### 4.8 Análisis
+### 4.9 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -261,6 +273,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
 9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
 10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
+11. Cómo se definirá la Política Comercial y sus Reglas de Precio / Condiciones Comerciales.
 
 ---
 
