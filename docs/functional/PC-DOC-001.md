@@ -3,7 +3,7 @@
 
 **Código:** PC-DOC-001  
 **Versión:** 1.3.0  
-**Estado:** EN REVISIÓN  
+**Estado:** APROBADO  
 **Checkpoint:** 0 – Documentación Base  
 **Fecha:** 8 de agosto de 2026  
 **Proyecto:** PanControl  
@@ -15,7 +15,7 @@
 
 | Versión | Fecha | Estado | Descripción |
 |---|---|---|---|
-| 1.3.0 | 08/08/2026 | EN REVISIÓN | Sincronización final con el modelo de dominio: roles por empresa, excepción Superadmin y precisión en los detalles de pago de ventas. |
+| 1.3.0 | 08/08/2026 | APROBADO | Sincronización final con el modelo de dominio: roles por empresa, excepción Superadmin y precisión en los detalles de pago de ventas. Aprobación posterior al cierre del Checkpoint 1. |
 | 1.2.0 | 08/08/2026 | EN REVISIÓN | Sincronización con el modelo de dominio: categorías de producto fuera del MVP, actualización del modelo de ventas y gastos, y aclaración de sucursales futuras. |
 | 1.1.0 | 08/08/2026 | EN REVISIÓN | Incorporación de Cliente al modelo conceptual y definición de Venta de Mostrador. |
 | 1.0.0 | 08/08/2026 | APROBADO | Consolidación formal de la documentación base del proyecto y aprobación del Checkpoint 0. |
@@ -616,13 +616,15 @@ Establecer la visión, principios, alcance, arquitectura conceptual y metodolog�
 
 Estado actual:
 
-**Aprobado en versión 1.0.0; actualizaciones posteriores en revisión.**
+**Aprobado en versión 1.0.0 y actualizado posteriormente en versiones aprobadas; la versión vigente de este documento es la 1.3.0.**
 
 ## Checkpoint 1 – Modelo del Dominio
 
 Objetivo:
 
 Identificar y definir las entidades reales del negocio, sus responsabilidades, relaciones y reglas.
+
+**Estado: Aprobado y cerrado.**
 
 Todavía no se definirá el modelo físico de la base de datos.
 
@@ -763,7 +765,7 @@ El Checkpoint 0 podrá aprobarse cuando se cumplan todos los siguientes puntos:
 - [x] Backlog de evolución creado.
 - [x] Revisión final y aprobación formal de la versión 1.0.0.
 
-La versión 1.3.0 se encuentra en revisión por incorporar cambios posteriores a la aprobación del Checkpoint 0.
+La versión 1.3.0 fue revisada, sincronizada con el modelo de dominio y aprobada como versión vigente del documento funcional.
 
 ---
 
@@ -773,8 +775,8 @@ Los siguientes documentos serán creados durante los próximos checkpoints:
 
 | Código | Documento | Estado |
 |---|---|---|
-| PC-DOC-001 | Documento de Especificación Funcional | En revisión (v1.3.0) |
-| PC-DOM-001 | Modelo del Dominio | En desarrollo (v1.7.0) |
+| PC-DOC-001 | Documento de Especificación Funcional | Aprobado (v1.3.0) |
+| PC-DOM-001 | Modelo del Dominio | Aprobado (v1.7.0) |
 | PC-DB-001 | Modelo de Datos | Pendiente |
 | PC-API-001 | Especificación de API | Pendiente |
 | PC-UX-001 | Sistema UX/UI | Pendiente |
@@ -800,6 +802,6 @@ PanControl se desarrollará para resolver primero las necesidades reales de una 
 
 **PC-DOC-001 – Versión 1.3.0**
 
-**Estado actual: EN REVISIÓN**
+**Estado actual: APROBADO**
 
-Esta versión propone una actualización del documento base aprobado. No reemplazará a la versión 1.0.0 hasta completar la revisión y aprobación de la versión 1.3.0.
+La versión 1.3.0 fue revisada y aprobada como versión vigente del documento funcional. Los cambios posteriores deberán registrarse mediante una nueva versión y su correspondiente revisión.
