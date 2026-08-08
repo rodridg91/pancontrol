@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.2.0  
+**Versión:** 0.3.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -66,6 +66,12 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 
 - Cliente
 
+### Evolución futura
+
+- Sucursal
+
+`Sucursal` se reconoce como una entidad del dominio necesaria para soportar empresas con múltiples establecimientos, pero queda fuera del alcance funcional y de implementación del MVP.
+
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
 Estas entidades son candidatas y no se consideran definitivamente aprobadas hasta completar el análisis del dominio.
@@ -76,15 +82,56 @@ Estas entidades son candidatas y no se consideran definitivamente aprobadas hast
 
 ### 4.1 Empresa / Tenant
 
+Empresa representa la entidad principal a la que pertenecen las demás entidades operativas del sistema.
+
 Cada empresa constituye un tenant independiente.
 
+Una empresa puede tener múltiples usuarios, productos, ventas, gastos y demás entidades propias del negocio.
+
+Cada una de esas entidades pertenece a una única empresa.
+
+La relación general se expresa conceptualmente como:
+
+```text
+Empresa 1 ──── N Usuarios
+Empresa 1 ──── N Productos
+Empresa 1 ──── N Ventas
+Empresa 1 ──── N Gastos
+...
+```
+
 Los datos operativos de una empresa no pueden quedar disponibles para otra empresa.
+
+#### Datos básicos de Empresa
+
+En el MVP, Empresa deberá contemplar como mínimo:
+
+- Nombre.
+- Dirección operativa.
+
+El MVP está pensado para una empresa con una única sucursal/establecimiento.
+
+La dirección registrada en Empresa representa la dirección operativa del establecimiento durante esta etapa.
+
+El nombre de la empresa deberá ser único dentro del sistema. No podrán existir dos empresas distintas con el mismo nombre.
+
+#### Sucursales
+
+Una empresa podrá tener múltiples sucursales en futuras versiones.
+
+`Sucursal` será una entidad independiente que permitirá que una misma Empresa opere en más de un establecimiento.
+
+La funcionalidad multi-sucursal no forma parte del MVP.
+
+La arquitectura deberá evitar que la incorporación futura de Sucursal obligue a redefinir el concepto de Empresa o a duplicar empresas para representar establecimientos diferentes.
 
 ### 4.2 Usuario
 
 Usuario representa exclusivamente a la persona que utiliza PanControl.
 
 Las operaciones relevantes deberán poder asociarse al usuario responsable.
+
+Cada Usuario pertenece a una única Empresa.
 
 ### 4.3 Cliente
 
@@ -138,6 +185,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 5. Qué reglas pertenecen al dominio y cuáles corresponden posteriormente a la implementación.
 6. Cómo se representa una Venta de Mostrador y cómo queda preparada la relación opcional con Cliente.
 7. Qué diferencias existen entre el contexto de una Venta de Mostrador y otros contextos de venta futuros.
+8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
 
 ---
 
