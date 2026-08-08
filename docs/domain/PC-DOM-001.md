@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.7.0  
+**Versión:** 0.8.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -214,11 +214,36 @@ En el MVP, un Producto se comercializa dentro de la única Sucursal/establecimie
 
 Un Producto posee un nombre que permite identificarlo dentro del catálogo de la Empresa.
 
-Cada Producto posee una Política Comercial, que define las condiciones bajo las cuales puede ser comercializado y determina la forma en que se establece su precio.
+Cada Producto posee una Política Comercial, que define las modalidades y condiciones mediante las cuales puede ser comercializado.
 
-El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización, modalidades de venta y condiciones de precio pertenecen al dominio de Política Comercial y Regla de Precio / Condición Comercial.
+El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización, modalidades de venta y condiciones de precio pertenecen al dominio de Política Comercial y sus elementos comerciales asociados.
 
-### 4.5 Cliente
+### 4.5 Política Comercial
+
+La Política Comercial define las modalidades y condiciones mediante las cuales un Producto puede ser comercializado.
+
+Un Producto puede tener múltiples modalidades de comercialización dentro de su Política Comercial.
+
+Cada modalidad de comercialización pertenece a un único Producto. Una misma modalidad conceptual puede repetirse en distintos Productos, ya que sus precios y condiciones pueden ser diferentes.
+
+Por ejemplo, tanto Facturas como Chipas pueden tener una modalidad de venta por unidad, pero cada Producto puede establecer condiciones y precios diferentes para dicha modalidad.
+
+En el dominio actual se reconocen como modalidades comerciales utilizadas por la panadería:
+
+- Venta por peso.
+- Venta por unidad.
+
+Una modalidad de venta por peso debe permitir que el comprador determine la operación a partir del peso solicitado o del importe deseado.
+
+Una modalidad de venta por unidad debe permitir que el comprador determine la operación a partir de la cantidad de unidades solicitadas.
+
+Una modalidad por unidad puede presentar condiciones diferentes según la cantidad, y una cantidad determinada puede provocar un cambio de modalidad, como ocurre cuando un producto pasa de venderse por unidad a venderse por peso.
+
+No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. El dominio deberá poder evolucionar en el futuro si aparecen nuevas modalidades, pero no se incorporarán modalidades hipotéticas al MVP.
+
+La definición concreta de precios, umbrales, cantidades, packs y demás reglas aplicables a cada modalidad continuará analizándose por separado para determinar si corresponde modelarlas como Condiciones Comerciales, Reglas de Precio u otros elementos del dominio.
+
+### 4.6 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -226,7 +251,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.6 Venta de Mostrador
+### 4.7 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -236,24 +261,26 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.7 Historial comercial
+### 4.8 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.8 Comercialización
+### 4.9 Comercialización
 
-El dominio debe permitir representar:
+El dominio debe permitir representar, como mínimo:
 
 - Venta por unidad.
 - Venta por peso.
-- Venta mediante packs.
+- Cambio de condiciones según cantidad.
 - Cambio de modalidad según cantidad.
 - Ingreso de peso para obtener importe.
 - Ingreso de importe para obtener peso.
 
-### 4.9 Análisis
+No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
+
+### 4.10 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -273,7 +300,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
 9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
 10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
-11. Cómo se definirá la Política Comercial y sus Reglas de Precio / Condiciones Comerciales.
+11. Cómo se definirán las Condiciones Comerciales y las Reglas de Precio que forman parte de las modalidades de cada Política Comercial.
 
 ---
 
