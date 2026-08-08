@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 1.4.0  
+**Versión:** 1.5.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -50,7 +50,7 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 ### Catálogo y comercialización
 
 - Producto
-- Categoría de Producto
+- Categoría de Producto (futuro)
 - Política Comercial
 - Modalidad de Comercialización
 
@@ -74,7 +74,9 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 
 `Sucursal` se reconoce como una entidad del dominio necesaria para soportar empresas con múltiples establecimientos, pero queda fuera del alcance funcional y de implementación del MVP.
 
-Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
+`Cliente` forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
+
+`Categoría de Producto` forma parte del modelo conceptual futuro, pero queda fuera del alcance funcional y de implementación del MVP.
 
 Estas entidades son candidatas y no se consideran definitivamente aprobadas hasta completar el análisis del dominio.
 
@@ -219,6 +221,18 @@ Un Producto posee un nombre que permite identificarlo dentro del catálogo de la
 Cada Producto posee una Política Comercial, que define las modalidades y condiciones mediante las cuales puede ser comercializado.
 
 El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización y precio pertenecen al dominio de Política Comercial y sus modalidades asociadas.
+
+#### Categoría de Producto
+
+La Categoría de Producto es un concepto del dominio futuro destinado a agrupar Productos de un mismo tipo o naturaleza.
+
+Una Categoría de Producto puede contener múltiples Productos.
+
+Cada Producto pertenece a una única Categoría de Producto.
+
+La categoría pertenece conceptualmente al Producto y no a la Venta. Una Venta puede contener Productos pertenecientes a categorías diferentes.
+
+La Categoría de Producto no forma parte del alcance funcional ni de la implementación del MVP. Se mantiene prevista para futuras versiones con el fin de permitir clasificación y análisis del catálogo sin modificar el concepto de Producto.
 
 ### 4.5 Política Comercial
 
@@ -433,7 +447,19 @@ El objetivo de registrar el detalle y su categoría es permitir posteriormente e
 
 No se aplican sobre los Detalles de Gasto las reglas de comercialización utilizadas para los Productos vendidos por la Empresa.
 
-### 4.13 Cliente
+### 4.13 Categoría de Gasto
+
+Categoría de Gasto representa una clasificación utilizada para agrupar Detalles de Gasto del mismo tipo y facilitar el análisis de las salidas de dinero de la Empresa.
+
+Una Categoría de Gasto puede estar asociada a múltiples Detalles de Gasto.
+
+Cada Detalle de Gasto pertenece a una única Categoría de Gasto.
+
+La Categoría de Gasto pertenece conceptualmente al Detalle de Gasto y no al Gasto completo, ya que un mismo Gasto puede contener conceptos pertenecientes a categorías diferentes.
+
+Por ejemplo, un mismo ticket puede registrar harina como Materia Prima, bolsas como Packaging y productos de limpieza como Limpieza.
+
+### 4.14 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -441,7 +467,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.14 Venta de Mostrador
+### 4.15 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -451,13 +477,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.15 Historial comercial
+### 4.16 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.16 Comercialización
+### 4.17 Comercialización
 
 El dominio debe permitir representar, como mínimo:
 
@@ -470,7 +496,7 @@ El dominio debe permitir representar, como mínimo:
 
 No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
 
-### 4.17 Análisis
+### 4.18 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -495,6 +521,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 11. Cómo se definirán las reglas comerciales de cada Modalidad de Comercialización sin introducir entidades innecesarias.
 12. Qué categorías y estructura deberán tener los Gastos.
 13. Cómo se configurarán los Medios de Pago disponibles para cada Empresa.
+14. Qué alcance futuro tendrá la Categoría de Producto y cómo se relacionará con Producto.
 
 ---
 
