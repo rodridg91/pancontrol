@@ -3,10 +3,10 @@
 
 **Código:** PC-DOM-001  
 **Versión:** 1.7.0  
-**Estado:** EN DESARROLLO  
+**Estado:** APROBADO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
-**Documento rector:** PC-DOC-001 v1.2.0 (en revisión)
+**Documento rector:** PC-DOC-001 v1.3.0 (aprobado)
 
 ---
 
@@ -619,8 +619,8 @@ El modelo resultante conserva la información necesaria para representar las ope
 
 ## 7. Estado
 
-**Checkpoint 1 – PRUEBA DE DOMINIO SUPERADA**
+**Checkpoint 1 – MODELO DEL DOMINIO APROBADO Y CERRADO**
 
-El modelo conceptual y sus relaciones han sido definidos y probados contra casos reales representativos.
+El modelo conceptual, sus relaciones y sus reglas han sido definidos, probados contra casos reales representativos, revisados y aprobados.
 
-El checkpoint todavía requiere revisión final de consistencia documental y aprobación explícita antes de considerarse formalmente cerrado.
+El Checkpoint 1 queda formalmente cerrado. Los cambios posteriores que afecten este modelo deberán registrarse mediante una nueva versión y su correspondiente revisión.
