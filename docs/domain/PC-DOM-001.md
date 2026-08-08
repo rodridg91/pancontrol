@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.4.0  
+**Versión:** 0.5.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -166,6 +166,19 @@ Su intervención estará limitada a situaciones especiales de administración, s
 
 La existencia de estos usuarios no modifica el principio de aislamiento de los datos de las Empresas.
 
+#### Relación futura entre Usuario y Sucursal
+
+Cuando se incorpore la funcionalidad multi-sucursal, un Usuario de una Empresa podrá trabajar en una o varias Sucursales pertenecientes a esa misma Empresa.
+
+Por lo tanto, la futura relación entre Usuario y Sucursal deberá permitir que:
+
+- Una Empresa tenga múltiples Sucursales.
+- Un Usuario pueda estar habilitado para trabajar en una o varias Sucursales de su Empresa.
+- Una Sucursal pueda tener múltiples Usuarios habilitados.
+- Un Usuario no pueda quedar asociado a una Sucursal perteneciente a otra Empresa.
+
+Esta relación no forma parte de la funcionalidad del MVP, ya que durante el MVP cada Empresa opera con una única Sucursal/establecimiento.
+
 #### Información adicional a definir posteriormente
 
 Los siguientes datos pueden ser necesarios para la implementación de autenticación y administración, pero no se consideran todavía decisiones cerradas del dominio:
@@ -233,6 +246,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 7. Qué diferencias existen entre el contexto de una Venta de Mostrador y otros contextos de venta futuros.
 8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
 9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
+10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
 
 ---
 
