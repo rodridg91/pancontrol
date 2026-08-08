@@ -2,7 +2,7 @@
 ## Documento de Especificación Funcional
 
 **Código:** PC-DOC-001  
-**Versión:** 1.2.0  
+**Versión:** 1.3.0  
 **Estado:** EN REVISIÓN  
 **Checkpoint:** 0 – Documentación Base  
 **Fecha:** 8 de agosto de 2026  
@@ -15,6 +15,7 @@
 
 | Versión | Fecha | Estado | Descripción |
 |---|---|---|---|
+| 1.3.0 | 08/08/2026 | EN REVISIÓN | Sincronización final con el modelo de dominio: roles por empresa, excepción Superadmin y precisión en los detalles de pago de ventas. |
 | 1.2.0 | 08/08/2026 | EN REVISIÓN | Sincronización con el modelo de dominio: categorías de producto fuera del MVP, actualización del modelo de ventas y gastos, y aclaración de sucursales futuras. |
 | 1.1.0 | 08/08/2026 | EN REVISIÓN | Incorporación de Cliente al modelo conceptual y definición de Venta de Mostrador. |
 | 1.0.0 | 08/08/2026 | APROBADO | Consolidación formal de la documentación base del proyecto y aprobación del Checkpoint 0. |
@@ -173,6 +174,7 @@ Representa un negocio dentro del sistema y constituye el tenant principal.
 Una empresa posee sus propios:
 
 - Usuarios.
+- Roles.
 - Productos.
 - Políticas Comerciales.
 - Ventas.
@@ -224,7 +226,13 @@ Una Venta de Mostrador no requiere asociar un Cliente, aunque la entidad Venta d
 
 Define los permisos y capacidades de un usuario dentro de una empresa.
 
-Roles iniciales previstos:
+Un Rol pertenece a una única Empresa. Una Empresa puede definir múltiples Roles y cada Rol puede ser asumido por múltiples Usuarios de esa Empresa.
+
+Un Usuario asume un único Rol a la vez y no podrá asumir un Rol perteneciente a otra Empresa.
+
+Los nombres y reglas de los Roles pueden variar entre Empresas según sus necesidades.
+
+Roles iniciales previstos como referencia:
 
 - Administrador.
 - Cajero.
@@ -233,13 +241,21 @@ Roles iniciales previstos:
 
 La implementación detallada de permisos se definirá en un checkpoint posterior.
 
+### Superadmin de PanControl
+
+PanControl podrá contar con usuarios pertenecientes a la organización PanControl que actúen como Superadmin.
+
+El Superadmin constituye una excepción al esquema operativo habitual de pertenencia a una Empresa y posee alcance administrativo global y todos los permisos del sistema.
+
+Su intervención estará reservada para situaciones especiales de administración, soporte, mantenimiento o supervisión de la plataforma.
+
 ## 5.6 Tenant
 
 Un tenant es el espacio independiente de una empresa dentro de una aplicación multiempresa.
 
 Cada empresa constituye un tenant.
 
-Los usuarios únicamente podrán acceder a la información correspondiente a su tenant.
+Los usuarios únicamente podrán acceder a la información correspondiente a su tenant, salvo las excepciones administrativas globales previstas para el Superadmin de PanControl.
 
 ## 5.7 Política Comercial
 
@@ -420,7 +436,7 @@ Incluirá:
 - Modalidad de comercialización.
 - Monto resultante de cada detalle.
 - Total.
-- Medio de pago.
+- Uno o varios Detalles de Pago.
 - Registro histórico de las condiciones comerciales utilizadas.
 
 ### Comercialización por unidad
@@ -747,7 +763,7 @@ El Checkpoint 0 podrá aprobarse cuando se cumplan todos los siguientes puntos:
 - [x] Backlog de evolución creado.
 - [x] Revisión final y aprobación formal de la versión 1.0.0.
 
-La versión 1.2.0 se encuentra en revisión por incorporar cambios posteriores a la aprobación del Checkpoint 0.
+La versión 1.3.0 se encuentra en revisión por incorporar cambios posteriores a la aprobación del Checkpoint 0.
 
 ---
 
@@ -757,8 +773,8 @@ Los siguientes documentos serán creados durante los próximos checkpoints:
 
 | Código | Documento | Estado |
 |---|---|---|
-| PC-DOC-001 | Documento de Especificación Funcional | En revisión (v1.2.0) |
-| PC-DOM-001 | Modelo del Dominio | En desarrollo (v1.6.0) |
+| PC-DOC-001 | Documento de Especificación Funcional | En revisión (v1.3.0) |
+| PC-DOM-001 | Modelo del Dominio | En desarrollo (v1.7.0) |
 | PC-DB-001 | Modelo de Datos | Pendiente |
 | PC-API-001 | Especificación de API | Pendiente |
 | PC-UX-001 | Sistema UX/UI | Pendiente |
@@ -782,8 +798,8 @@ PanControl se desarrollará para resolver primero las necesidades reales de una 
 
 # Estado del documento
 
-**PC-DOC-001 – Versión 1.2.0**
+**PC-DOC-001 – Versión 1.3.0**
 
 **Estado actual: EN REVISIÓN**
 
-Esta versión propone una actualización del documento base aprobado. No reemplazará a la versión 1.0.0 hasta completar la revisión y aprobación de la versión 1.2.0.
+Esta versión propone una actualización del documento base aprobado. No reemplazará a la versión 1.0.0 hasta completar la revisión y aprobación de la versión 1.3.0.
