@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 1.5.0  
+**Versión:** 1.6.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -37,9 +37,7 @@ El checkpoint se considerará terminado cuando:
 
 ---
 
-## 3. Entidades candidatas iniciales
-
-Las siguientes entidades surgen de la documentación aprobada y constituyen el punto de partida del análisis:
+## 3. Entidades del dominio
 
 ### Organización y acceso
 
@@ -50,9 +48,7 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 ### Catálogo y comercialización
 
 - Producto
-- Categoría de Producto (futuro)
 - Política Comercial
-- Modalidad de Comercialización
 
 ### Operaciones
 
@@ -66,42 +62,40 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 
 ### Relación con clientes
 
-- Cliente
+- Cliente (futuro)
 
 ### Evolución futura
 
-- Sucursal
+- Sucursal (futuro)
+- Categoría de Producto (futuro)
 
-`Sucursal` se reconoce como una entidad del dominio necesaria para soportar empresas con múltiples establecimientos, pero queda fuera del alcance funcional y de implementación del MVP.
+`Cliente`, `Sucursal` y `Categoría de Producto` forman parte del modelo conceptual futuro, pero quedan fuera del alcance funcional y de implementación del MVP.
 
-`Cliente` forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
-
-`Categoría de Producto` forma parte del modelo conceptual futuro, pero queda fuera del alcance funcional y de implementación del MVP.
-
-Estas entidades son candidatas y no se consideran definitivamente aprobadas hasta completar el análisis del dominio.
+`Modalidad de Comercialización` no constituye una entidad independiente. La modalidad es parte de la definición de una Política Comercial y del resultado registrado en el Detalle de Venta.
 
 ---
 
-## 4. Reglas de dominio ya establecidas
+## 4. Reglas de dominio
 
 ### 4.1 Empresa / Tenant
 
-Empresa representa la entidad principal a la que pertenecen las demás entidades operativas del sistema.
+Empresa representa la entidad principal a la que pertenecen las entidades operativas del sistema.
 
 Cada empresa constituye un tenant independiente.
 
-Una empresa puede tener múltiples usuarios, productos, ventas, gastos y demás entidades propias del negocio.
+Una empresa puede tener múltiples usuarios, productos, ventas, gastos, medios de pago, categorías de gasto y demás entidades propias del negocio.
 
-Cada una de esas entidades pertenece a una única empresa.
+Cada entidad operativa pertenece a una única empresa.
 
-La relación general se expresa conceptualmente como:
+Relaciones principales:
 
 ```text
 Empresa 1 ──── N Usuarios
 Empresa 1 ──── N Productos
 Empresa 1 ──── N Ventas
 Empresa 1 ──── N Gastos
-...
+Empresa 1 ──── N Medios de Pago
+Empresa 1 ──── N Categorías de Gasto
 ```
 
 Los datos operativos de una empresa no pueden quedar disponibles para otra empresa.
@@ -181,7 +175,7 @@ Por lo tanto, la futura relación entre Usuario y Sucursal deberá permitir que:
 - Una Sucursal pueda tener múltiples Usuarios habilitados.
 - Un Usuario no pueda quedar asociado a una Sucursal perteneciente a otra Empresa.
 
-Esta relación no forma parte de la funcionalidad del MVP, ya que durante el MVP cada Empresa opera con una única Sucursal/establecimiento.
+Esta relación no forma parte de la funcionalidad del MVP.
 
 #### Información adicional a definir posteriormente
 
@@ -218,9 +212,9 @@ En el MVP, un Producto se comercializa dentro de la única Sucursal/establecimie
 
 Un Producto posee un nombre que permite identificarlo dentro del catálogo de la Empresa.
 
-Cada Producto posee una Política Comercial, que define las modalidades y condiciones mediante las cuales puede ser comercializado.
+Un Producto puede tener múltiples Políticas Comerciales. Cada Política Comercial pertenece a un único Producto.
 
-El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización y precio pertenecen al dominio de Política Comercial y sus modalidades asociadas.
+El dominio propio de Producto se limita a su identidad y a su relación con sus Políticas Comerciales.
 
 #### Categoría de Producto
 
@@ -232,53 +226,30 @@ Cada Producto pertenece a una única Categoría de Producto.
 
 La categoría pertenece conceptualmente al Producto y no a la Venta. Una Venta puede contener Productos pertenecientes a categorías diferentes.
 
-La Categoría de Producto no forma parte del alcance funcional ni de la implementación del MVP. Se mantiene prevista para futuras versiones con el fin de permitir clasificación y análisis del catálogo sin modificar el concepto de Producto.
+La Categoría de Producto no forma parte del alcance funcional ni de la implementación del MVP.
 
 ### 4.5 Política Comercial
 
-La Política Comercial define las modalidades y condiciones mediante las cuales un Producto puede ser comercializado.
+Política Comercial representa una forma concreta de comercializar un Producto y define las condiciones necesarias para determinar el resultado comercial de una operación.
 
-Un Producto posee una Política Comercial, y una Política Comercial pertenece a un único Producto.
+Un Producto puede tener múltiples Políticas Comerciales.
 
-Una Política Comercial puede contener múltiples Modalidades de Comercialización.
+Cada Política Comercial pertenece a un único Producto.
 
-Una misma modalidad conceptual puede existir en distintos Productos. Esto no implica que sus precios, cantidades, umbrales o reglas sean iguales, ya que cada modalidad pertenece a la Política Comercial del Producto correspondiente.
+La Política Comercial determina, según corresponda:
 
-Por ejemplo, tanto Facturas como Chipas pueden tener una modalidad de venta por unidad, pero cada Producto puede establecer condiciones y precios diferentes dentro de su propia Política Comercial.
+- La modalidad de comercialización.
+- La unidad de medida relevante.
+- Las condiciones según cantidad.
+- El precio o criterio utilizado para determinar el importe.
+- Los umbrales que puedan modificar las condiciones o la modalidad.
 
-La Política Comercial es responsable de determinar cómo puede comercializarse un Producto y de resolver las reglas necesarias para obtener el resultado comercial de una operación.
-
-En el dominio actual se reconocen como modalidades comerciales utilizadas por la panadería:
+Las modalidades actualmente utilizadas son:
 
 - Venta por peso.
 - Venta por unidad.
 
-La modalidad por peso debe permitir que la operación se determine a partir del peso solicitado o del importe deseado.
-
-La modalidad por unidad debe permitir que la operación se determine a partir de la cantidad de unidades solicitadas.
-
-La cantidad puede modificar las condiciones comerciales y el precio aplicable, y puede incluso provocar un cambio de modalidad.
-
-Por ejemplo, un Producto puede venderse por unidad hasta determinada cantidad y pasar a venderse por peso cuando se supera un umbral establecido.
-
-Actualmente, la cantidad es el único criterio dinámico utilizado en la panadería para determinar cambios de condiciones o modalidad. No se aplican actualmente ofertas o variaciones de precio por día de la semana, horario, fecha u otras circunstancias temporales.
-
-La arquitectura deberá permitir que futuras versiones incorporen otros criterios comerciales, como día de la semana, horario, período de vigencia u otras reglas, sin que estos criterios formen parte de la funcionalidad del MVP.
-
-No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. El dominio podrá evolucionar si aparecen nuevas modalidades, pero no se incorporarán modalidades hipotéticas al MVP.
-
-### 4.6 Modalidad de Comercialización
-
-Modalidad de Comercialización representa una forma concreta mediante la cual un Producto puede ser vendido dentro de su Política Comercial.
-
-Cada Modalidad de Comercialización pertenece a una única Política Comercial.
-
-Una misma modalidad conceptual puede repetirse en distintos Productos, por ejemplo, Venta por Unidad puede existir tanto para Facturas como para Chipas. Cada una conserva sus propias reglas comerciales porque pertenece a la Política Comercial de un Producto diferente.
-
-Las modalidades actualmente utilizadas son:
-
-- Venta por Peso.
-- Venta por Unidad.
+La modalidad no constituye una entidad independiente. Es una característica de la Política Comercial y, al concretarse una operación, queda registrada en el Detalle de Venta.
 
 #### Venta por Peso
 
@@ -287,7 +258,7 @@ La operación puede partir de:
 - Un peso solicitado, para obtener el importe correspondiente.
 - Un importe solicitado, para determinar el peso correspondiente.
 
-La cantidad de peso involucrada puede determinar el precio o provocar la aplicación de una condición comercial diferente cuando corresponda.
+La cantidad comercialmente relevante es el peso efectivamente vendido.
 
 #### Venta por Unidad
 
@@ -295,25 +266,15 @@ La operación parte de una cantidad de unidades solicitadas.
 
 La cantidad puede determinar el precio aplicable o provocar un cambio de modalidad cuando se alcanza un umbral definido.
 
-Ejemplos conceptuales del dominio:
+Por ejemplo, un Producto puede venderse por unidad hasta determinada cantidad y pasar a venderse por peso cuando se supera un umbral.
 
-```text
-Facturas
-1 unidad  → precio individual
-6 unidades → precio especial
-12 unidades → precio especial
-```
+Actualmente, la cantidad es el único criterio dinámico utilizado en la panadería para determinar cambios de condiciones o modalidad. No se aplican actualmente ofertas o variaciones de precio por día de la semana, horario, fecha u otras circunstancias temporales.
 
-```text
-Chipas
-1–5 unidades → venta por unidad
-6 unidades → condición especial
-Más de determinada cantidad → venta por peso
-```
+La arquitectura deberá permitir que futuras versiones incorporen otros criterios comerciales, como día de la semana, horario, período de vigencia u otras reglas, sin que estos criterios formen parte de la funcionalidad del MVP.
 
-Las reglas concretas de cada modalidad serán definidas posteriormente a partir de los casos reales del negocio y no mediante entidades abstractas que no sean necesarias.
+No se incorporan modalidades hipotéticas al MVP.
 
-### 4.7 Venta
+### 4.6 Venta
 
 Venta representa una transacción comercial entre la Empresa y el comprador.
 
@@ -325,25 +286,13 @@ Una Venta pertenece a una única Empresa.
 
 Una Venta registra los productos comercializados mediante uno o varios Detalles de Venta.
 
-Cada Detalle de Venta registra, como mínimo:
-
-- Producto comercializado.
-- Cantidad involucrada, expresada según corresponda a la modalidad de comercialización.
-- Modalidad mediante la cual se realizó la venta.
-- Precio aplicado en el momento de la operación.
-- Monto correspondiente al detalle de la venta.
-
-El precio aplicado y el monto registrado en una Venta constituyen valores históricos de la operación. Modificar posteriormente el precio o las condiciones comerciales del Producto no debe modificar una Venta ya registrada.
-
-El precio y el monto registrados en la operación pertenecen al contexto de la Venta y no constituyen el precio actual del Producto.
-
 La Venta registra uno o varios Detalles de Pago mediante los cuales se informa cómo fue cancelada la operación.
 
 La Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-El monto total de la Venta corresponde a la operación registrada y se obtiene a partir de los montos de sus Detalles de Venta.
+El monto total de la Venta corresponde a la suma de los montos de sus Detalles de Venta.
 
-### 4.8 Detalle de Venta
+### 4.7 Detalle de Venta
 
 Detalle de Venta representa cada ítem comercializado dentro de una Venta.
 
@@ -351,26 +300,40 @@ Una Venta tiene uno o varios Detalles de Venta.
 
 Cada Detalle de Venta identifica el Producto comercializado y conserva los valores concretos de la operación.
 
-La Política Comercial del Producto determina las reglas que permiten establecer la cantidad, la unidad de medida, la modalidad y el precio aplicables al momento de realizar la operación.
+Cada Detalle de Venta registra como mínimo:
 
-El Detalle de Venta conserva como valores históricos, entre otros:
-
-- Producto.
+- Producto comercializado.
 - Cantidad efectivamente vendida.
 - Unidad de medida correspondiente.
-- Modalidad de comercialización aplicada.
-- Precio aplicado.
-- Monto resultante.
+- Modalidad de comercialización utilizada.
+- Monto resultante de la operación.
 
-Estos valores no deben recalcularse posteriormente utilizando la Política Comercial vigente. Una modificación futura de precios o condiciones comerciales no debe alterar los Detalles de Venta ya registrados.
+La cantidad registrada es la cantidad comercialmente relevante para la modalidad utilizada.
 
-### 4.9 Medio de Pago
+Por ejemplo:
+
+```text
+Venta por unidad → 6 unidades
+Venta por peso   → 730 gramos
+```
+
+Si un cliente solicita ocho chipas y la política determina que a partir de cierto umbral deben venderse por peso, el detalle registra el peso efectivamente vendido y no la cantidad inicial de unidades solicitada.
+
+La Política Comercial determina el resultado durante la operación, pero el Detalle de Venta conserva el resultado histórico de la operación. El monto registrado no debe modificarse por cambios posteriores en precios o políticas.
+
+No se registra un campo genérico `Precio Aplicado` en el Detalle de Venta del MVP. El precio o criterio utilizado para determinar el monto pertenece a la Política Comercial; el Detalle de Venta conserva el resultado efectivamente comercializado y cobrado.
+
+### 4.8 Medio de Pago
 
 Medio de Pago representa el método mediante el cual una Empresa puede recibir o realizar el pago de una operación.
 
-Un Medio de Pago puede ser utilizado en múltiples Ventas y múltiples Gastos.
+Un Medio de Pago pertenece a una única Empresa.
 
-Ejemplos de medios de pago que pueden existir en el sistema incluyen:
+Una Empresa puede tener múltiples Medios de Pago.
+
+Un Medio de Pago puede ser utilizado en múltiples Detalles de Pago.
+
+Ejemplos de medios de pago que pueden existir incluyen:
 
 - Efectivo.
 - Mercado Pago.
@@ -378,11 +341,9 @@ Ejemplos de medios de pago que pueden existir en el sistema incluyen:
 - Tarjeta de crédito.
 - Transferencia.
 
-La lista concreta de medios de pago disponibles deberá ser configurable según las necesidades de cada Empresa y no debe quedar limitada a los ejemplos anteriores.
+La lista concreta de medios de pago disponibles deberá ser configurable según las necesidades de cada Empresa.
 
-Medio de Pago representa el método disponible, no una operación de pago concreta.
-
-### 4.10 Detalle de Pago
+### 4.9 Detalle de Pago
 
 Detalle de Pago representa una parte concreta del pago de una operación realizada mediante un Medio de Pago determinado.
 
@@ -397,20 +358,7 @@ Cada Detalle de Pago registra como mínimo:
 
 La suma de los montos de los Detalles de Pago debe coincidir con el monto total de la operación a la que pertenecen.
 
-Por ejemplo, una Venta de $10.000 puede registrarse mediante:
-
-```text
-Efectivo       $6.000
-Mercado Pago   $4.000
-----------------------
-Total         $10.000
-```
-
-El mismo mecanismo se aplica a los Gastos. Un Gasto de $10.000 puede, por ejemplo, registrarse como $7.000 en efectivo y $3.000 mediante transferencia.
-
-La información específica de una operación de pago que no describe al Medio de Pago como método general deberá pertenecer al Detalle de Pago. Esto permite incorporar posteriormente identificadores de transacción u otros datos propios de una operación concreta sin alterar la definición del Medio de Pago.
-
-### 4.11 Gasto
+### 4.10 Gasto
 
 Gasto representa una salida de dinero de la Empresa.
 
@@ -418,17 +366,13 @@ Un Gasto pertenece a una única Empresa y es registrado por un único Usuario, q
 
 Un Gasto está compuesto por uno o varios Detalles de Gasto.
 
-El Gasto registra la salida de dinero correspondiente a una operación de compra o desembolso realizada por la Empresa.
-
-La información económica del Gasto se registra a partir de la información disponible en el comprobante, ticket u otra documentación correspondiente. No se aplican Políticas Comerciales ni reglas de precio sobre los Gastos.
-
-Un Gasto puede tener uno o varios Detalles de Pago, utilizando el mismo mecanismo de pago definido para las Ventas.
+Un Gasto puede tener uno o varios Detalles de Pago.
 
 El monto total del Gasto corresponde a la suma de los montos de sus Detalles de Gasto.
 
-Los valores registrados en un Gasto son históricos y no deben modificarse como consecuencia de cambios posteriores en precios o información de otros registros.
+Los valores registrados en un Gasto son históricos.
 
-### 4.12 Detalle de Gasto
+### 4.11 Detalle de Gasto
 
 Detalle de Gasto representa cada concepto adquirido o registrado dentro de un Gasto.
 
@@ -443,13 +387,15 @@ Cada Detalle de Gasto registra como mínimo:
 
 El usuario registra directamente la información obtenida del ticket, comprobante u otra documentación correspondiente.
 
-El objetivo de registrar el detalle y su categoría es permitir posteriormente el análisis de en qué conceptos y categorías se utiliza el dinero de la Empresa.
-
 No se aplican sobre los Detalles de Gasto las reglas de comercialización utilizadas para los Productos vendidos por la Empresa.
 
-### 4.13 Categoría de Gasto
+### 4.12 Categoría de Gasto
 
 Categoría de Gasto representa una clasificación utilizada para agrupar Detalles de Gasto del mismo tipo y facilitar el análisis de las salidas de dinero de la Empresa.
+
+Una Categoría de Gasto pertenece a una única Empresa.
+
+Una Empresa puede tener múltiples Categorías de Gasto.
 
 Una Categoría de Gasto puede estar asociada a múltiples Detalles de Gasto.
 
@@ -457,9 +403,7 @@ Cada Detalle de Gasto pertenece a una única Categoría de Gasto.
 
 La Categoría de Gasto pertenece conceptualmente al Detalle de Gasto y no al Gasto completo, ya que un mismo Gasto puede contener conceptos pertenecientes a categorías diferentes.
 
-Por ejemplo, un mismo ticket puede registrar harina como Materia Prima, bolsas como Packaging y productos de limpieza como Limpieza.
-
-### 4.14 Cliente
+### 4.13 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -467,7 +411,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.15 Venta de Mostrador
+### 4.14 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -477,13 +421,15 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.16 Historial comercial
+### 4.15 Historial comercial
 
-Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
+Una operación de venta debe conservar el resultado comercial aplicable en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.17 Comercialización
+La Política Comercial vigente se utiliza para determinar nuevas operaciones. Los Detalles de Venta ya registrados conservan sus valores históricos.
+
+### 4.16 Reglas de comercialización
 
 El dominio debe permitir representar, como mínimo:
 
@@ -494,9 +440,11 @@ El dominio debe permitir representar, como mínimo:
 - Ingreso de peso para obtener importe.
 - Ingreso de importe para obtener peso.
 
-No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
+La cantidad registrada en un Detalle de Venta siempre corresponde a la unidad comercialmente relevante para la modalidad efectivamente utilizada.
 
-### 4.18 Análisis
+No se incorporan al MVP otras modalidades o criterios comerciales no utilizados actualmente en la operación real de la panadería.
+
+### 4.17 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -504,29 +452,165 @@ El registro de los Detalles de Gasto y sus Categorías deberá permitir analizar
 
 ---
 
-## 5. Próximo análisis
+## 5. Relaciones consolidadas
 
-El siguiente paso del Checkpoint 1 es determinar con precisión:
+```text
+Empresa 1 ──── N Usuario
+Rol 1 ──────── N Usuario
+Empresa 1 ──── N Producto
+Producto 1 ─── N Política Comercial
+Empresa 1 ──── N Venta
+Usuario 1 ──── N Venta
+Venta 1 ────── N Detalle de Venta
+Producto 1 ─── N Detalle de Venta
+Empresa 1 ──── N Medio de Pago
+Medio de Pago 1 ─── N Detalle de Pago
+Venta 1 ────── N Detalle de Pago
+Empresa 1 ──── N Gasto
+Usuario 1 ──── N Gasto
+Gasto 1 ────── N Detalle de Gasto
+Empresa 1 ──── N Categoría de Gasto
+Categoría de Gasto 1 ─── N Detalle de Gasto
+Gasto 1 ────── N Detalle de Pago
+```
 
-1. Qué representa cada entidad.
-2. Qué responsabilidad pertenece a cada entidad.
-3. Qué información debe conocer cada entidad.
-4. Cómo se relacionan entre sí.
-5. Qué reglas pertenecen al dominio y cuáles corresponden posteriormente a la implementación.
-6. Cómo se representa una Venta de Mostrador y cómo queda preparada la relación opcional con Cliente.
-7. Qué diferencias existen entre el contexto de una Venta de Mostrador y otros contextos de venta futuros.
-8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
-9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
-10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
-11. Cómo se definirán las reglas comerciales de cada Modalidad de Comercialización sin introducir entidades innecesarias.
-12. Qué categorías y estructura deberán tener los Gastos.
-13. Cómo se configurarán los Medios de Pago disponibles para cada Empresa.
-14. Qué alcance futuro tendrá la Categoría de Producto y cómo se relacionará con Producto.
+Relaciones futuras:
+
+```text
+Empresa 1 ──── N Sucursal
+Usuario N ───── N Sucursal
+Categoría de Producto 1 ─── N Producto
+Venta N ─────── 0..1 Cliente
+```
+
+Las relaciones futuras quedan fuera de la implementación del MVP.
 
 ---
 
-## Estado
+## 6. Prueba de dominio
 
-**Checkpoint 1 – EN DESARROLLO**
+El modelo fue probado conceptualmente contra casos reales representativos de la operación de la panadería.
 
-No se considerará aprobado hasta completar todos los criterios establecidos en este documento y obtener aprobación explícita.
+### Caso 1 – Venta por peso a partir de un importe
+
+Cliente solicita $1.000 de pan.
+
+El sistema determina el peso correspondiente según la Política Comercial.
+
+Resultado registrado:
+
+```text
+Producto: Pan
+Cantidad: peso efectivamente vendido
+Unidad: gramos
+Modalidad: peso
+Monto: $1.000
+```
+
+**Resultado: APROBADO.**
+
+### Caso 2 – Venta por peso a partir de una cantidad
+
+Cliente solicita 1 kg de pan.
+
+El sistema determina el importe correspondiente según la Política Comercial.
+
+Resultado registrado:
+
+```text
+Producto: Pan
+Cantidad: 1.000
+Unidad: gramos
+Modalidad: peso
+Monto: importe determinado
+```
+
+**Resultado: APROBADO.**
+
+### Caso 3 – Producto vendido por unidad con condiciones según cantidad
+
+Las chipas se venden individualmente hasta determinado umbral y presentan una condición especial a partir de seis unidades.
+
+El modelo permite determinar el precio según la cantidad sin convertir la modalidad en una entidad independiente.
+
+**Resultado: APROBADO.**
+
+### Caso 4 – Cambio de modalidad según cantidad
+
+Si un cliente solicita más de seis chipas, la operación pasa a determinarse por peso.
+
+Si solicita ocho unidades y el peso efectivo es 730 gramos, el Detalle de Venta registra:
+
+```text
+Producto: Chipa
+Cantidad: 730
+Unidad: gramos
+Modalidad: peso
+Monto: importe determinado
+```
+
+Las ocho unidades inicialmente solicitadas no constituyen la cantidad comercialmente relevante de la operación y no se registran como cantidad del detalle en el MVP.
+
+**Resultado: APROBADO.**
+
+### Caso 5 – Facturas con condiciones según cantidad
+
+El modelo permite representar precio individual, condición por media docena y condición por docena mediante distintas Políticas Comerciales del Producto.
+
+**Resultado: APROBADO.**
+
+### Caso 6 – Venta compuesta y múltiples medios de pago
+
+Una Venta puede contener múltiples Detalles de Venta con diferentes productos, modalidades y unidades de medida.
+
+Una misma Venta puede tener múltiples Detalles de Pago.
+
+La suma de los montos de los Detalles de Venta debe coincidir con el total de la Venta, y la suma de los Detalles de Pago debe coincidir con ese mismo total.
+
+**Resultado: APROBADO.**
+
+### Caso 7 – Gasto compuesto con distintas categorías
+
+Un mismo Gasto puede contener múltiples Detalles de Gasto pertenecientes a distintas Categorías de Gasto.
+
+Por ejemplo, un mismo ticket puede contener Materia Prima, Packaging y Limpieza.
+
+**Resultado: APROBADO.**
+
+### Caso 8 – Gasto con múltiples medios de pago
+
+Un Gasto puede tener múltiples Detalles de Pago y utilizar distintos Medios de Pago.
+
+La suma de los Detalles de Pago debe coincidir con el total del Gasto.
+
+**Resultado: APROBADO.**
+
+### Caso 9 – Cambio posterior de precio
+
+Una Venta registrada conserva su monto histórico aunque la Política Comercial del Producto cambie posteriormente.
+
+**Resultado: APROBADO.**
+
+### Caso 10 – Cambio posterior de Política Comercial
+
+Una Venta registrada conserva sus valores históricos aunque la Política Comercial del Producto sea reemplazada o modificada para futuras operaciones.
+
+**Resultado: APROBADO.**
+
+### Resultado general de la prueba
+
+Todos los casos representativos fueron resueltos sin introducir entidades adicionales ni excepciones específicas para un caso particular.
+
+La prueba permitió simplificar el modelo eliminando `Modalidad de Comercialización` como entidad independiente y eliminando `Precio Aplicado` como dato genérico del Detalle de Venta.
+
+El modelo resultante conserva la información necesaria para representar las operaciones actuales y preservar su resultado histórico.
+
+---
+
+## 7. Estado
+
+**Checkpoint 1 – PRUEBA DE DOMINIO SUPERADA**
+
+El modelo conceptual y sus relaciones han sido definidos y probados contra casos reales representativos.
+
+El checkpoint todavía requiere revisión final del documento y aprobación explícita antes de considerarse formalmente cerrado.
