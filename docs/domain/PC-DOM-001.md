@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.3.0  
+**Versión:** 0.4.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -129,9 +129,55 @@ La arquitectura deberá evitar que la incorporación futura de Sucursal obligue 
 
 Usuario representa exclusivamente a la persona que utiliza PanControl.
 
-Las operaciones relevantes deberán poder asociarse al usuario responsable.
+En la mayoría de los casos, un Usuario pertenece a una única Empresa y desarrolla sus actividades dentro de ella.
 
-Cada Usuario pertenece a una única Empresa.
+Cada Empresa puede tener múltiples Usuarios.
+
+Un Usuario pertenece a una única Empresa en el modelo operativo del sistema.
+
+Cada Usuario tiene un único Rol vigente en un momento determinado.
+
+El Rol puede cambiar a lo largo del tiempo, pero un Usuario no posee más de un Rol simultáneamente.
+
+El Rol determina el alcance de las acciones que el Usuario puede realizar dentro de PanControl.
+
+El Usuario es responsable de las acciones que realiza en el sistema. Las operaciones relevantes deberán poder asociarse al Usuario responsable para garantizar trazabilidad y auditoría.
+
+#### Identificación del Usuario
+
+En el dominio, un Usuario deberá contar como mínimo con:
+
+- Nombre identificatorio.
+- Código identificatorio.
+- Rol vigente.
+- Empresa a la que pertenece.
+
+El código permitirá diferenciar usuarios que puedan tener nombres iguales o similares.
+
+El código de Usuario deberá ser único dentro de su Empresa.
+
+#### Usuarios de la organización PanControl
+
+El dominio deberá contemplar la existencia de usuarios pertenecientes a la organización que opera PanControl y que puedan requerir acceso administrativo o de soporte sobre el sistema.
+
+Estos usuarios constituyen una excepción al modelo operativo habitual de Usuario perteneciente a una única Empresa y deberán manejarse mediante un nivel de acceso administrativo específico.
+
+Su intervención estará limitada a situaciones especiales de administración, soporte, seguridad o mantenimiento, según los permisos que se definan posteriormente.
+
+La existencia de estos usuarios no modifica el principio de aislamiento de los datos de las Empresas.
+
+#### Información adicional a definir posteriormente
+
+Los siguientes datos pueden ser necesarios para la implementación de autenticación y administración, pero no se consideran todavía decisiones cerradas del dominio:
+
+- Identificador de acceso.
+- Correo electrónico.
+- Estado del usuario (activo/inactivo).
+- Información de autenticación.
+- Fecha de alta.
+- Fecha de baja o desactivación.
+
+Estos aspectos se definirán cuando corresponda analizar autenticación, seguridad y modelo de datos.
 
 ### 4.3 Cliente
 
@@ -186,6 +232,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 6. Cómo se representa una Venta de Mostrador y cómo queda preparada la relación opcional con Cliente.
 7. Qué diferencias existen entre el contexto de una Venta de Mostrador y otros contextos de venta futuros.
 8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
+9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
 
 ---
 
