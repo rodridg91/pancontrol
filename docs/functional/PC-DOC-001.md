@@ -2,7 +2,7 @@
 ## Documento de Especificación Funcional
 
 **Código:** PC-DOC-001  
-**Versión:** 1.1.0  
+**Versión:** 1.2.0  
 **Estado:** EN REVISIÓN  
 **Checkpoint:** 0 – Documentación Base  
 **Fecha:** 8 de agosto de 2026  
@@ -15,6 +15,7 @@
 
 | Versión | Fecha | Estado | Descripción |
 |---|---|---|---|
+| 1.2.0 | 08/08/2026 | EN REVISIÓN | Sincronización con el modelo de dominio: categorías de producto fuera del MVP, actualización del modelo de ventas y gastos, y aclaración de sucursales futuras. |
 | 1.1.0 | 08/08/2026 | EN REVISIÓN | Incorporación de Cliente al modelo conceptual y definición de Venta de Mostrador. |
 | 1.0.0 | 08/08/2026 | APROBADO | Consolidación formal de la documentación base del proyecto y aprobación del Checkpoint 0. |
 
@@ -399,26 +400,28 @@ Incluirá:
 - Alta de productos.
 - Modificación.
 - Activación/desactivación.
-- Categorías.
 - Políticas Comerciales.
 - Historial de precios y condiciones comerciales.
+
+La **Categoría de Producto** queda fuera del MVP. Se prevé para futuras versiones, especialmente cuando PanControl deba gestionar catálogos que incluyan productos no panificados, como café, batidos o productos de heladera.
 
 ## 9.3 Módulo de Ventas
 
 Incluirá:
 
-- Venta de Mostrador como modalidad funcional inicial.
+- Venta de Mostrador como tipo de venta funcional inicial.
 - Preparación conceptual para asociar ventas a un Cliente en futuras versiones.
 - Registro de ventas.
 - Fecha y hora.
 - Usuario responsable.
 - Productos vendidos.
 - Cantidades.
+- Unidad de medida.
 - Modalidad de comercialización.
-- Precio aplicable.
+- Monto resultante de cada detalle.
 - Total.
 - Medio de pago.
-- Registro histórico de las condiciones utilizadas.
+- Registro histórico de las condiciones comerciales utilizadas.
 
 ### Comercialización por unidad
 
@@ -430,6 +433,8 @@ Permitirá:
 
 - Ingresar peso y calcular importe.
 - Ingresar importe y calcular peso.
+
+La cantidad registrada en el detalle será la cantidad comercialmente relevante para la modalidad utilizada. Por ejemplo, cuando un producto pase a venderse por peso, se registrará el peso efectivamente vendido y no la cantidad inicial de unidades solicitada.
 
 ### Packs
 
@@ -443,6 +448,8 @@ Permitirá condiciones como:
 
 Permitirá representar casos en los que un producto cambia su modalidad de comercialización según la cantidad, como las chipas.
 
+El monto resultante del detalle constituye un valor histórico de la operación y no deberá modificarse cuando cambien posteriormente los precios o las políticas comerciales.
+
 ## 9.4 Módulo de Gastos
 
 Incluirá:
@@ -450,11 +457,15 @@ Incluirá:
 - Registro de gastos.
 - Fecha y hora.
 - Usuario responsable.
-- Categoría.
-- Descripción.
-- Importe.
-- Medio de pago.
+- Uno o varios Detalles de Gasto.
+- Para cada Detalle de Gasto: concepto o nombre, Categoría de Gasto, cantidad y precio unitario.
+- Uno o varios Detalles de Pago.
+- Total del gasto, determinado a partir de los importes de sus detalles.
 - Observaciones.
+
+La Categoría de Gasto pertenece a cada Detalle de Gasto. Por lo tanto, un mismo Gasto puede contener conceptos pertenecientes a categorías diferentes.
+
+El precio registrado en cada Detalle de Gasto es el precio unitario informado en el ticket, comprobante u otra documentación correspondiente.
 
 ## 9.5 Dashboard
 
@@ -474,10 +485,11 @@ Incluirá inicialmente:
 
 - Ventas por período.
 - Ventas por producto.
-- Ventas por categoría.
 - Gastos por categoría.
 - Evolución temporal.
 - Información necesaria para análisis de gestión.
+
+La categorización de productos y los reportes basados en Categoría de Producto quedan fuera del MVP y podrán incorporarse cuando esa funcionalidad sea implementada.
 
 La definición detallada de cada indicador y reporte se realizará en los checkpoints correspondientes.
 
@@ -502,6 +514,8 @@ Las siguientes funcionalidades quedan previstas para futuras versiones y no debe
 - Promociones por día de la semana.
 - Descuentos por cliente.
 - Motor avanzado de promociones.
+- Gestión de múltiples sucursales.
+- Categorías de Producto y clasificación de productos.
 - Otras reglas comerciales avanzadas.
 
 La arquitectura podrá prever estas capacidades cuando resulte conveniente, pero no se desarrollarán funcionalmente hasta que formen parte de una versión posterior.
@@ -586,7 +600,7 @@ Establecer la visión, principios, alcance, arquitectura conceptual y metodolog�
 
 Estado actual:
 
-**Aprobado en versión 1.0.0; actualización 1.1.0 en revisión.**
+**Aprobado en versión 1.0.0; actualizaciones posteriores en revisión.**
 
 ## Checkpoint 1 – Modelo del Dominio
 
@@ -684,6 +698,8 @@ Su existencia no implica compromiso de implementación inmediata.
 - Compras.
 - Proveedores.
 - Integración con balanzas.
+- Gestión de múltiples sucursales.
+- Categorías de Producto para ampliar y clasificar el catálogo.
 
 ## Clientes
 
@@ -731,7 +747,7 @@ El Checkpoint 0 podrá aprobarse cuando se cumplan todos los siguientes puntos:
 - [x] Backlog de evolución creado.
 - [x] Revisión final y aprobación formal de la versión 1.0.0.
 
-La versión 1.1.0 se encuentra en revisión por incorporar cambios posteriores a la aprobación del Checkpoint 0.
+La versión 1.2.0 se encuentra en revisión por incorporar cambios posteriores a la aprobación del Checkpoint 0.
 
 ---
 
@@ -741,8 +757,8 @@ Los siguientes documentos serán creados durante los próximos checkpoints:
 
 | Código | Documento | Estado |
 |---|---|---|
-| PC-DOC-001 | Documento de Especificación Funcional | En revisión (v1.1.0) |
-| PC-DOM-001 | Modelo del Dominio | En desarrollo (v0.2.0) |
+| PC-DOC-001 | Documento de Especificación Funcional | En revisión (v1.2.0) |
+| PC-DOM-001 | Modelo del Dominio | En desarrollo (v1.6.0) |
 | PC-DB-001 | Modelo de Datos | Pendiente |
 | PC-API-001 | Especificación de API | Pendiente |
 | PC-UX-001 | Sistema UX/UI | Pendiente |
@@ -766,8 +782,8 @@ PanControl se desarrollará para resolver primero las necesidades reales de una 
 
 # Estado del documento
 
-**PC-DOC-001 – Versión 1.1.0**
+**PC-DOC-001 – Versión 1.2.0**
 
 **Estado actual: EN REVISIÓN**
 
-Esta versión propone una actualización del documento base aprobado. No reemplazará a la versión 1.0.0 hasta completar la revisión y aprobación de la versión 1.1.0.
+Esta versión propone una actualización del documento base aprobado. No reemplazará a la versión 1.0.0 hasta completar la revisión y aprobación de la versión 1.2.0.
