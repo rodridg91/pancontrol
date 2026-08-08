@@ -13,3 +13,7 @@ Todos los cambios relevantes del proyecto se registran en este archivo.
 - Alcance del MVP.
 - Metodología basada en checkpoints.
 - Roadmap y backlog de evolución.
+
+### Corrected
+
+- Estado del Checkpoint 0 y de PC-DOC-001 sincronizado como **APROBADO** en toda la documentación.
