@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 1.1.0  
+**Versión:** 1.2.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -59,6 +59,7 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 - Venta
 - Detalle de Venta
 - Medio de Pago
+- Detalle de Pago
 - Gasto
 - Categoría de Gasto
 
@@ -321,13 +322,55 @@ El precio aplicado y el monto registrado en una Venta constituyen valores histó
 
 El precio y el monto registrados en la operación pertenecen al contexto de la Venta y no constituyen el precio actual del Producto.
 
-La Venta registra además el Medio de Pago utilizado.
+La Venta registra uno o varios Detalles de Pago mediante los cuales se informa cómo fue cancelada la operación.
 
 La Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-El monto total de la Venta corresponde a la operación registrada y se obtiene a partir de los montos de sus Detalles de Venta y de las reglas de pago que se definan posteriormente.
+El monto total de la Venta corresponde a la operación registrada y se obtiene a partir de los montos de sus Detalles de Venta.
 
-### 4.8 Cliente
+### 4.8 Medio de Pago
+
+Medio de Pago representa el método mediante el cual una Empresa puede recibir el pago de una Venta.
+
+Un Medio de Pago puede ser utilizado en múltiples Ventas.
+
+Ejemplos de medios de pago que pueden existir en el sistema incluyen:
+
+- Efectivo.
+- Mercado Pago.
+- Tarjeta de débito.
+- Tarjeta de crédito.
+- Transferencia.
+
+La lista concreta de medios de pago disponibles deberá ser configurable según las necesidades de cada Empresa y no debe quedar limitada a los ejemplos anteriores.
+
+Medio de Pago representa el método disponible, no una operación de pago concreta.
+
+### 4.9 Detalle de Pago
+
+Detalle de Pago representa una parte concreta del pago de una Venta realizada mediante un Medio de Pago determinado.
+
+Una Venta puede tener uno o varios Detalles de Pago.
+
+Cada Detalle de Pago registra como mínimo:
+
+- Medio de Pago utilizado.
+- Monto aplicado mediante ese medio.
+
+La suma de los montos de los Detalles de Pago debe coincidir con el monto total de la Venta.
+
+Por ejemplo, una Venta de $10.000 puede registrarse mediante:
+
+```text
+Efectivo       $6.000
+Mercado Pago   $4.000
+----------------------
+Total         $10.000
+```
+
+La información específica de una operación de pago que no describe al Medio de Pago como método general deberá pertenecer al Detalle de Pago. Esto permite incorporar posteriormente identificadores de transacción u otros datos propios de una operación concreta sin alterar la definición del Medio de Pago.
+
+### 4.10 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -335,7 +378,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.9 Venta de Mostrador
+### 4.11 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -345,13 +388,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.10 Historial comercial
+### 4.12 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.11 Comercialización
+### 4.13 Comercialización
 
 El dominio debe permitir representar, como mínimo:
 
@@ -364,7 +407,7 @@ El dominio debe permitir representar, como mínimo:
 
 No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
 
-### 4.12 Análisis
+### 4.14 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -385,7 +428,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
 10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
 11. Cómo se definirán las reglas comerciales de cada Modalidad de Comercialización sin introducir entidades innecesarias.
-12. Cómo se representará el Medio de Pago dentro de una Venta.
+12. Qué categorías y estructura deberán tener los Gastos.
 
 ---
 
