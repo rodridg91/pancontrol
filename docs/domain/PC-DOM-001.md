@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 1.2.0  
+**Versión:** 1.3.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -39,23 +39,18 @@ El checkpoint se considerará terminado cuando:
 
 ## 3. Entidades candidatas iniciales
 
-Las siguientes entidades surgen de la documentación aprobada y constituyen el punto de partida del análisis:
-
 ### Organización y acceso
-
 - Empresa / Tenant
 - Usuario
 - Rol
 
 ### Catálogo y comercialización
-
 - Producto
 - Categoría de Producto
 - Política Comercial
 - Modalidad de Comercialización
 
 ### Operaciones
-
 - Venta
 - Detalle de Venta
 - Medio de Pago
@@ -64,11 +59,9 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 - Categoría de Gasto
 
 ### Relación con clientes
-
 - Cliente
 
 ### Evolución futura
-
 - Sucursal
 
 `Sucursal` se reconoce como una entidad del dominio necesaria para soportar empresas con múltiples establecimientos, pero queda fuera del alcance funcional y de implementación del MVP.
@@ -83,115 +76,51 @@ Estas entidades son candidatas y no se consideran definitivamente aprobadas hast
 
 ### 4.1 Empresa / Tenant
 
-Empresa representa la entidad principal a la que pertenecen las demás entidades operativas del sistema.
+Empresa representa la entidad principal a la que pertenecen las demás entidades operativas del sistema. Cada empresa constituye un tenant independiente.
 
-Cada empresa constituye un tenant independiente.
-
-Una empresa puede tener múltiples usuarios, productos, ventas, gastos y demás entidades propias del negocio.
-
-Cada una de esas entidades pertenece a una única empresa.
-
-La relación general se expresa conceptualmente como:
-
-```text
-Empresa 1 ──── N Usuarios
-Empresa 1 ──── N Productos
-Empresa 1 ──── N Ventas
-Empresa 1 ──── N Gastos
-...
-```
+Una empresa puede tener múltiples usuarios, productos, ventas, gastos y demás entidades propias del negocio. Cada una de esas entidades pertenece a una única empresa.
 
 Los datos operativos de una empresa no pueden quedar disponibles para otra empresa.
 
-#### Datos básicos de Empresa
-
-En el MVP, Empresa deberá contemplar como mínimo:
-
-- Nombre.
-- Dirección operativa.
-
-El MVP está pensado para una empresa con una única sucursal/establecimiento.
-
-La dirección registrada en Empresa representa la dirección operativa del establecimiento durante esta etapa.
+En el MVP, Empresa deberá contemplar como mínimo nombre y dirección operativa. El MVP está pensado para una empresa con una única sucursal/establecimiento y la dirección registrada representa la dirección operativa de ese establecimiento.
 
 El nombre de la empresa deberá ser único dentro del sistema. No podrán existir dos empresas distintas con el mismo nombre.
 
 #### Sucursales
 
-Una empresa podrá tener múltiples sucursales en futuras versiones.
+Una empresa podrá tener múltiples sucursales en futuras versiones. `Sucursal` será una entidad independiente que permitirá que una misma Empresa opere en más de un establecimiento.
 
-`Sucursal` será una entidad independiente que permitirá que una misma Empresa opere en más de un establecimiento.
-
-La funcionalidad multi-sucursal no forma parte del MVP.
-
-La arquitectura deberá evitar que la incorporación futura de Sucursal obligue a redefinir el concepto de Empresa o a duplicar empresas para representar establecimientos diferentes.
+La funcionalidad multi-sucursal no forma parte del MVP. La arquitectura deberá evitar que su incorporación obligue a redefinir Empresa o a duplicar empresas para representar establecimientos diferentes.
 
 ### 4.2 Usuario
 
 Usuario representa exclusivamente a la persona que utiliza PanControl.
 
-En la mayoría de los casos, un Usuario pertenece a una única Empresa y desarrolla sus actividades dentro de ella.
+Un Usuario pertenece a una única Empresa en el modelo operativo del sistema. Cada Empresa puede tener múltiples Usuarios.
 
-Cada Empresa puede tener múltiples Usuarios.
-
-Un Usuario pertenece a una única Empresa en el modelo operativo del sistema.
-
-Cada Usuario tiene un único Rol vigente en un momento determinado.
-
-El Rol puede cambiar a lo largo del tiempo, pero un Usuario no posee más de un Rol simultáneamente.
+Cada Usuario tiene un único Rol vigente en un momento determinado. El Rol puede cambiar a lo largo del tiempo, pero un Usuario no posee más de un Rol simultáneamente.
 
 El Rol determina el alcance de las acciones que el Usuario puede realizar dentro de PanControl.
 
 El Usuario es responsable de las acciones que realiza en el sistema. Las operaciones relevantes deberán poder asociarse al Usuario responsable para garantizar trazabilidad y auditoría.
 
-#### Identificación del Usuario
-
-En el dominio, un Usuario deberá contar como mínimo con:
-
-- Nombre identificatorio.
-- Código identificatorio.
-- Rol vigente.
-- Empresa a la que pertenece.
-
-El código permitirá diferenciar usuarios que puedan tener nombres iguales o similares.
-
-El código de Usuario deberá ser único dentro de su Empresa.
+En el dominio, un Usuario deberá contar como mínimo con nombre identificatorio, código identificatorio, rol vigente y Empresa a la que pertenece. El código deberá ser único dentro de su Empresa.
 
 #### Usuarios de la organización PanControl
 
-El dominio deberá contemplar la existencia de usuarios pertenecientes a la organización que opera PanControl y que puedan requerir acceso administrativo o de soporte sobre el sistema.
+El dominio deberá contemplar usuarios pertenecientes a la organización que opera PanControl y que puedan requerir acceso administrativo o de soporte. Estos usuarios constituyen una excepción al modelo operativo habitual y deberán manejarse mediante un nivel de acceso administrativo específico.
 
-Estos usuarios constituyen una excepción al modelo operativo habitual de Usuario perteneciente a una única Empresa y deberán manejarse mediante un nivel de acceso administrativo específico.
-
-Su intervención estará limitada a situaciones especiales de administración, soporte, seguridad o mantenimiento, según los permisos que se definan posteriormente.
-
-La existencia de estos usuarios no modifica el principio de aislamiento de los datos de las Empresas.
+Su intervención estará limitada a situaciones especiales de administración, soporte, seguridad o mantenimiento. Su existencia no modifica el principio de aislamiento de los datos de las Empresas.
 
 #### Relación futura entre Usuario y Sucursal
 
-Cuando se incorpore la funcionalidad multi-sucursal, un Usuario de una Empresa podrá trabajar en una o varias Sucursales pertenecientes a esa misma Empresa.
+Cuando se incorpore la funcionalidad multi-sucursal, un Usuario de una Empresa podrá trabajar en una o varias Sucursales pertenecientes a esa misma Empresa. Una Sucursal podrá tener múltiples Usuarios habilitados y un Usuario no podrá quedar asociado a una Sucursal perteneciente a otra Empresa.
 
-Por lo tanto, la futura relación entre Usuario y Sucursal deberá permitir que:
-
-- Una Empresa tenga múltiples Sucursales.
-- Un Usuario pueda estar habilitado para trabajar en una o varias Sucursales de su Empresa.
-- Una Sucursal pueda tener múltiples Usuarios habilitados.
-- Un Usuario no pueda quedar asociado a una Sucursal perteneciente a otra Empresa.
-
-Esta relación no forma parte de la funcionalidad del MVP, ya que durante el MVP cada Empresa opera con una única Sucursal/establecimiento.
+Esta relación no forma parte del MVP.
 
 #### Información adicional a definir posteriormente
 
-Los siguientes datos pueden ser necesarios para la implementación de autenticación y administración, pero no se consideran todavía decisiones cerradas del dominio:
-
-- Identificador de acceso.
-- Correo electrónico.
-- Estado del usuario (activo/inactivo).
-- Información de autenticación.
-- Fecha de alta.
-- Fecha de baja o desactivación.
-
-Estos aspectos se definirán cuando corresponda analizar autenticación, seguridad y modelo de datos.
+Podrán ser necesarios identificador de acceso, correo electrónico, estado, información de autenticación, fecha de alta y fecha de baja/desactivación. Estos aspectos se definirán al analizar autenticación, seguridad y modelo de datos.
 
 ### 4.3 Rol
 
@@ -199,13 +128,11 @@ Rol define el alcance de un Usuario dentro de PanControl.
 
 Un Rol posee un nombre y un conjunto de reglas o permisos que determinan qué acciones puede o no puede realizar el Usuario que lo posee.
 
-Un mismo Rol puede ser asumido por múltiples Usuarios.
-
-Cada Usuario asume un único Rol vigente en un momento determinado.
+Un mismo Rol puede ser asumido por múltiples Usuarios. Cada Usuario asume un único Rol vigente en un momento determinado.
 
 El cambio de Rol de un Usuario deberá poder registrarse históricamente para preservar la trazabilidad de las responsabilidades que tuvo a lo largo del tiempo.
 
-La definición concreta de los permisos y reglas de cada Rol se establecerá posteriormente, una vez que estén identificadas las acciones y capacidades del sistema.
+La definición concreta de permisos se establecerá una vez identificadas las acciones y capacidades del sistema.
 
 ### 4.4 Producto
 
@@ -244,13 +171,11 @@ La modalidad por unidad debe permitir que la operación se determine a partir de
 
 La cantidad puede modificar las condiciones comerciales y el precio aplicable, y puede incluso provocar un cambio de modalidad.
 
-Por ejemplo, un Producto puede venderse por unidad hasta determinada cantidad y pasar a venderse por peso cuando se supera un umbral establecido.
-
 Actualmente, la cantidad es el único criterio dinámico utilizado en la panadería para determinar cambios de condiciones o modalidad. No se aplican actualmente ofertas o variaciones de precio por día de la semana, horario, fecha u otras circunstancias temporales.
 
-La arquitectura deberá permitir que futuras versiones incorporen otros criterios comerciales, como día de la semana, horario, período de vigencia u otras reglas, sin que estos criterios formen parte de la funcionalidad del MVP.
+La arquitectura deberá permitir que futuras versiones incorporen otros criterios comerciales, como día de la semana, horario, período de vigencia u otras reglas, sin que estos criterios formen parte del MVP.
 
-No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. El dominio podrá evolucionar si aparecen nuevas modalidades, pero no se incorporarán modalidades hipotéticas al MVP.
+No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. No se incorporarán modalidades hipotéticas al MVP.
 
 ### 4.6 Modalidad de Comercialización
 
@@ -267,24 +192,19 @@ Las modalidades actualmente utilizadas son:
 
 #### Venta por Peso
 
-La operación puede partir de:
-
-- Un peso solicitado, para obtener el importe correspondiente.
-- Un importe solicitado, para determinar el peso correspondiente.
+La operación puede partir de un peso solicitado, para obtener el importe correspondiente, o de un importe solicitado, para determinar el peso correspondiente.
 
 La cantidad de peso involucrada puede determinar el precio o provocar la aplicación de una condición comercial diferente cuando corresponda.
 
 #### Venta por Unidad
 
-La operación parte de una cantidad de unidades solicitadas.
+La operación parte de una cantidad de unidades solicitadas. La cantidad puede determinar el precio aplicable o provocar un cambio de modalidad cuando se alcanza un umbral definido.
 
-La cantidad puede determinar el precio aplicable o provocar un cambio de modalidad cuando se alcanza un umbral definido.
-
-Ejemplos conceptuales del dominio:
+Ejemplos conceptuales:
 
 ```text
 Facturas
-1 unidad  → precio individual
+1 unidad   → precio individual
 6 unidades → precio especial
 12 unidades → precio especial
 ```
@@ -296,7 +216,7 @@ Chipas
 Más de determinada cantidad → venta por peso
 ```
 
-Las reglas concretas de cada modalidad serán definidas posteriormente a partir de los casos reales del negocio y no mediante entidades abstractas que no sean necesarias.
+Las reglas concretas serán definidas a partir de los casos reales del negocio y no mediante entidades abstractas innecesarias.
 
 ### 4.7 Venta
 
@@ -304,19 +224,11 @@ Venta representa una transacción comercial entre la Empresa y el comprador.
 
 En el MVP, cuando el comprador no está identificado, la operación se registra como una Venta de Mostrador.
 
-Una Venta es operada por un único Usuario, que queda registrado como responsable de la operación.
-
-Una Venta pertenece a una única Empresa.
+Una Venta es operada por un único Usuario, que queda registrado como responsable de la operación, y pertenece a una única Empresa.
 
 Una Venta registra los productos comercializados mediante uno o varios Detalles de Venta.
 
-Cada Detalle de Venta registra, como mínimo:
-
-- Producto comercializado.
-- Cantidad involucrada, expresada según corresponda a la modalidad de comercialización.
-- Modalidad mediante la cual se realizó la venta.
-- Precio aplicado en el momento de la operación.
-- Monto correspondiente al detalle de la venta.
+Cada Detalle de Venta registra, como mínimo, Producto comercializado, cantidad involucrada, modalidad mediante la cual se realizó la venta, precio aplicado en el momento de la operación y monto correspondiente al detalle.
 
 El precio aplicado y el monto registrado en una Venta constituyen valores históricos de la operación. Modificar posteriormente el precio o las condiciones comerciales del Producto no debe modificar una Venta ya registrada.
 
@@ -328,25 +240,40 @@ La Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a
 
 El monto total de la Venta corresponde a la operación registrada y se obtiene a partir de los montos de sus Detalles de Venta.
 
-### 4.8 Medio de Pago
+### 4.8 Detalle de Venta
+
+Detalle de Venta representa cada ítem comercializado dentro de una Venta.
+
+Una Venta debe contener uno o varios Detalles de Venta.
+
+Cada Detalle de Venta identifica el Producto comercializado y registra el resultado concreto de la modalidad de comercialización aplicada a ese producto en esa operación.
+
+La Política Comercial del Producto determina las reglas que permiten establecer la cantidad, la unidad de medida y el precio aplicables al Detalle de Venta.
+
+El Detalle de Venta conserva los valores efectivamente aplicados en la operación, incluyendo como mínimo:
+
+- Producto.
+- Cantidad.
+- Unidad de medida correspondiente.
+- Modalidad de Comercialización aplicada.
+- Precio aplicado.
+- Monto del detalle.
+
+Estos valores son históricos y no deben recalcularse a partir de la Política Comercial vigente cuando se consulte una Venta anterior.
+
+### 4.9 Medio de Pago
 
 Medio de Pago representa el método mediante el cual una Empresa puede recibir el pago de una Venta.
 
 Un Medio de Pago puede ser utilizado en múltiples Ventas.
 
-Ejemplos de medios de pago que pueden existir en el sistema incluyen:
+Ejemplos incluyen efectivo, Mercado Pago, tarjeta de débito, tarjeta de crédito y transferencia.
 
-- Efectivo.
-- Mercado Pago.
-- Tarjeta de débito.
-- Tarjeta de crédito.
-- Transferencia.
-
-La lista concreta de medios de pago disponibles deberá ser configurable según las necesidades de cada Empresa y no debe quedar limitada a los ejemplos anteriores.
+La lista concreta de medios de pago disponibles deberá ser configurable según las necesidades de cada Empresa.
 
 Medio de Pago representa el método disponible, no una operación de pago concreta.
 
-### 4.9 Detalle de Pago
+### 4.10 Detalle de Pago
 
 Detalle de Pago representa una parte concreta del pago de una Venta realizada mediante un Medio de Pago determinado.
 
@@ -370,7 +297,7 @@ Total         $10.000
 
 La información específica de una operación de pago que no describe al Medio de Pago como método general deberá pertenecer al Detalle de Pago. Esto permite incorporar posteriormente identificadores de transacción u otros datos propios de una operación concreta sin alterar la definición del Medio de Pago.
 
-### 4.10 Cliente
+### 4.11 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -378,7 +305,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.11 Venta de Mostrador
+### 4.12 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -388,13 +315,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.12 Historial comercial
+### 4.13 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.13 Comercialización
+### 4.14 Comercialización
 
 El dominio debe permitir representar, como mínimo:
 
@@ -407,7 +334,7 @@ El dominio debe permitir representar, como mínimo:
 
 No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
 
-### 4.14 Análisis
+### 4.15 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
