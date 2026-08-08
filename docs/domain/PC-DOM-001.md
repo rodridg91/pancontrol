@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.5.0  
+**Versión:** 0.6.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -192,7 +192,21 @@ Los siguientes datos pueden ser necesarios para la implementación de autenticac
 
 Estos aspectos se definirán cuando corresponda analizar autenticación, seguridad y modelo de datos.
 
-### 4.3 Cliente
+### 4.3 Rol
+
+Rol define el alcance de un Usuario dentro de PanControl.
+
+Un Rol posee un nombre y un conjunto de reglas o permisos que determinan qué acciones puede o no puede realizar el Usuario que lo posee.
+
+Un mismo Rol puede ser asumido por múltiples Usuarios.
+
+Cada Usuario asume un único Rol vigente en un momento determinado.
+
+El cambio de Rol de un Usuario deberá poder registrarse históricamente para preservar la trazabilidad de las responsabilidades que tuvo a lo largo del tiempo.
+
+La definición concreta de los permisos y reglas de cada Rol se establecerá posteriormente, una vez que estén identificadas las acciones y capacidades del sistema.
+
+### 4.4 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -200,7 +214,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.4 Venta de Mostrador
+### 4.5 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -210,13 +224,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.5 Historial comercial
+### 4.6 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.6 Comercialización
+### 4.7 Comercialización
 
 El dominio debe permitir representar:
 
@@ -227,7 +241,7 @@ El dominio debe permitir representar:
 - Ingreso de peso para obtener importe.
 - Ingreso de importe para obtener peso.
 
-### 4.7 Análisis
+### 4.8 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
