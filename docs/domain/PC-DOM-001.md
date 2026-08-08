@@ -2,11 +2,11 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 1.6.0  
+**Versión:** 1.7.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
-**Documento rector:** PC-DOC-001 v1.1.0 (en revisión)
+**Documento rector:** PC-DOC-001 v1.2.0 (en revisión)
 
 ---
 
@@ -71,7 +71,7 @@ El checkpoint se considerará terminado cuando:
 
 `Cliente`, `Sucursal` y `Categoría de Producto` forman parte del modelo conceptual futuro, pero quedan fuera del alcance funcional y de implementación del MVP.
 
-`Modalidad de Comercialización` no constituye una entidad independiente. La modalidad es parte de la definición de una Política Comercial y del resultado registrado en el Detalle de Venta.
+`Modalidad de Comercialización` no constituye una entidad independiente. La modalidad es parte de la definición de una Política Comercial y, al concretarse una operación, queda registrada en el Detalle de Venta.
 
 ---
 
@@ -91,6 +91,7 @@ Relaciones principales:
 
 ```text
 Empresa 1 ──── N Usuarios
+Empresa 1 ──── N Roles
 Empresa 1 ──── N Productos
 Empresa 1 ──── N Ventas
 Empresa 1 ──── N Gastos
@@ -158,11 +159,9 @@ El código de Usuario deberá ser único dentro de su Empresa.
 
 El dominio deberá contemplar la existencia de usuarios pertenecientes a la organización que opera PanControl y que puedan requerir acceso administrativo o de soporte sobre el sistema.
 
-Estos usuarios constituyen una excepción al modelo operativo habitual de Usuario perteneciente a una única Empresa y deberán manejarse mediante un nivel de acceso administrativo específico.
+El **Superadmin de PanControl** constituye una excepción al modelo operativo habitual: posee alcance global y todos los permisos del sistema, y puede intervenir sobre las Empresas cuando corresponda por razones de administración, soporte, seguridad o mantenimiento.
 
-Su intervención estará limitada a situaciones especiales de administración, soporte, seguridad o mantenimiento, según los permisos que se definan posteriormente.
-
-La existencia de estos usuarios no modifica el principio de aislamiento de los datos de las Empresas.
+El Superadmin no utiliza los roles definidos por las Empresas operativas y su acceso no modifica el principio de aislamiento de los datos. La forma concreta de implementar esta excepción se definirá posteriormente en el modelo de datos, autenticación y permisos.
 
 #### Relación futura entre Usuario y Sucursal
 
@@ -192,13 +191,19 @@ Estos aspectos se definirán cuando corresponda analizar autenticación, segurid
 
 ### 4.3 Rol
 
-Rol define el alcance de un Usuario dentro de PanControl.
+Rol define el alcance de un Usuario dentro de una Empresa.
+
+Un Rol pertenece a una única Empresa.
+
+Una Empresa puede definir múltiples Roles, y cada Empresa puede utilizar nombres, reglas y permisos diferentes para sus roles.
 
 Un Rol posee un nombre y un conjunto de reglas o permisos que determinan qué acciones puede o no puede realizar el Usuario que lo posee.
 
-Un mismo Rol puede ser asumido por múltiples Usuarios.
+Un mismo Rol puede ser asumido por múltiples Usuarios de la Empresa a la que pertenece.
 
 Cada Usuario asume un único Rol vigente en un momento determinado.
+
+Un Usuario no puede asumir un Rol perteneciente a otra Empresa.
 
 El cambio de Rol de un Usuario deberá poder registrarse históricamente para preservar la trazabilidad de las responsabilidades que tuvo a lo largo del tiempo.
 
@@ -226,7 +231,7 @@ Cada Producto pertenece a una única Categoría de Producto.
 
 La categoría pertenece conceptualmente al Producto y no a la Venta. Una Venta puede contener Productos pertenecientes a categorías diferentes.
 
-La Categoría de Producto no forma parte del alcance funcional ni de la implementación del MVP.
+La Categoría de Producto no forma parte del alcance funcional ni de la implementación del MVP. Se prevé para futuras versiones, especialmente cuando PanControl deba gestionar productos no panificados, como café, batidos o productos de heladera.
 
 ### 4.5 Política Comercial
 
@@ -368,7 +373,7 @@ Un Gasto está compuesto por uno o varios Detalles de Gasto.
 
 Un Gasto puede tener uno o varios Detalles de Pago.
 
-El monto total del Gasto corresponde a la suma de los montos de sus Detalles de Gasto.
+El monto total del Gasto corresponde a la suma de los importes de sus Detalles de Gasto.
 
 Los valores registrados en un Gasto son históricos.
 
@@ -383,7 +388,11 @@ Cada Detalle de Gasto registra como mínimo:
 - Nombre del concepto o producto adquirido.
 - Categoría de Gasto.
 - Cantidad.
-- Precio.
+- Precio unitario.
+
+El precio unitario es el precio informado en el ticket, comprobante u otra documentación correspondiente al momento de registrar el gasto.
+
+El importe del detalle se obtiene a partir de la cantidad y el precio unitario.
 
 El usuario registra directamente la información obtenida del ticket, comprobante u otra documentación correspondiente.
 
@@ -456,6 +465,7 @@ El registro de los Detalles de Gasto y sus Categorías deberá permitir analizar
 
 ```text
 Empresa 1 ──── N Usuario
+Empresa 1 ──── N Rol
 Rol 1 ──────── N Usuario
 Empresa 1 ──── N Producto
 Producto 1 ─── N Política Comercial
@@ -613,4 +623,4 @@ El modelo resultante conserva la información necesaria para representar las ope
 
 El modelo conceptual y sus relaciones han sido definidos y probados contra casos reales representativos.
 
-El checkpoint todavía requiere revisión final del documento y aprobación explícita antes de considerarse formalmente cerrado.
+El checkpoint todavía requiere revisión final de consistencia documental y aprobación explícita antes de considerarse formalmente cerrado.
