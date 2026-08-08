@@ -2,7 +2,7 @@
 ## Modelo del Dominio
 
 **Código:** PC-DOM-001  
-**Versión:** 0.9.0  
+**Versión:** 1.0.0  
 **Estado:** EN DESARROLLO  
 **Checkpoint:** 1 – Modelo del Dominio  
 **Fecha de actualización:** 8 de agosto de 2026  
@@ -52,7 +52,7 @@ Las siguientes entidades surgen de la documentación aprobada y constituyen el p
 - Producto
 - Categoría de Producto
 - Política Comercial
-- Regla de Precio / Condición Comercial
+- Modalidad de Comercialización
 
 ### Operaciones
 
@@ -216,38 +216,88 @@ Un Producto posee un nombre que permite identificarlo dentro del catálogo de la
 
 Cada Producto posee una Política Comercial, que define las modalidades y condiciones mediante las cuales puede ser comercializado.
 
-El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización, modalidades de venta y condiciones de precio pertenecen al dominio de Política Comercial y sus elementos comerciales asociados.
+El dominio propio de Producto se limita a su identidad y a su relación con la Política Comercial. Las reglas específicas de comercialización y precio pertenecen al dominio de Política Comercial y sus modalidades asociadas.
 
 ### 4.5 Política Comercial
 
 La Política Comercial define las modalidades y condiciones mediante las cuales un Producto puede ser comercializado.
 
-Un Producto puede tener múltiples modalidades de comercialización dentro de su Política Comercial.
+Un Producto posee una Política Comercial, y una Política Comercial pertenece a un único Producto.
 
-Cada modalidad de comercialización pertenece a un único Producto. Una misma modalidad conceptual puede repetirse en distintos Productos, ya que sus precios y condiciones pueden ser diferentes.
+Una Política Comercial puede contener múltiples Modalidades de Comercialización.
 
-Por ejemplo, tanto Facturas como Chipas pueden tener una modalidad de venta por unidad, pero cada Producto puede establecer condiciones y precios diferentes para dicha modalidad.
+Una misma modalidad conceptual puede existir en distintos Productos. Esto no implica que sus precios, cantidades, umbrales o reglas sean iguales, ya que cada modalidad pertenece a la Política Comercial del Producto correspondiente.
+
+Por ejemplo, tanto Facturas como Chipas pueden tener una modalidad de venta por unidad, pero cada Producto puede establecer condiciones y precios diferentes dentro de su propia Política Comercial.
+
+La Política Comercial es responsable de determinar cómo puede comercializarse un Producto y de resolver las reglas necesarias para obtener el resultado comercial de una operación.
 
 En el dominio actual se reconocen como modalidades comerciales utilizadas por la panadería:
 
 - Venta por peso.
 - Venta por unidad.
 
-Una modalidad de venta por peso debe permitir que el comprador determine la operación a partir del peso solicitado o del importe deseado.
+La modalidad por peso debe permitir que la operación se determine a partir del peso solicitado o del importe deseado.
 
-Una modalidad de venta por unidad debe permitir que el comprador determine la operación a partir de la cantidad de unidades solicitadas.
+La modalidad por unidad debe permitir que la operación se determine a partir de la cantidad de unidades solicitadas.
 
-Una modalidad por unidad puede presentar condiciones diferentes según la cantidad, y una cantidad determinada puede provocar un cambio de modalidad, como ocurre cuando un producto pasa de venderse por unidad a venderse por peso.
+La cantidad puede modificar las condiciones comerciales y el precio aplicable, y puede incluso provocar un cambio de modalidad.
 
-Actualmente, las condiciones comerciales reales identificadas en la panadería dependen de la cantidad solicitada. No se aplican actualmente ofertas o variaciones de precio por día de la semana, horario, fecha u otras circunstancias temporales.
+Por ejemplo, un Producto puede venderse por unidad hasta determinada cantidad y pasar a venderse por peso cuando se supera un umbral establecido.
 
-La arquitectura deberá permitir que futuras versiones incorporen otros criterios que puedan determinar condiciones comerciales, como día de la semana, horario, período de vigencia u otras reglas comerciales, sin que estos criterios formen parte de la funcionalidad del MVP.
+Actualmente, la cantidad es el único criterio dinámico utilizado en la panadería para determinar cambios de condiciones o modalidad. No se aplican actualmente ofertas o variaciones de precio por día de la semana, horario, fecha u otras circunstancias temporales.
 
-No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. El dominio deberá poder evolucionar en el futuro si aparecen nuevas modalidades, pero no se incorporarán modalidades hipotéticas al MVP.
+La arquitectura deberá permitir que futuras versiones incorporen otros criterios comerciales, como día de la semana, horario, período de vigencia u otras reglas, sin que estos criterios formen parte de la funcionalidad del MVP.
 
-La definición concreta de precios, umbrales, cantidades, packs y demás reglas aplicables a cada modalidad continuará analizándose por separado para determinar si corresponde modelarlas como Condiciones Comerciales, Reglas de Precio u otros elementos del dominio.
+No se identificaron otras modalidades de comercialización utilizadas actualmente en la panadería. El dominio podrá evolucionar si aparecen nuevas modalidades, pero no se incorporarán modalidades hipotéticas al MVP.
 
-### 4.6 Cliente
+### 4.6 Modalidad de Comercialización
+
+Modalidad de Comercialización representa una forma concreta mediante la cual un Producto puede ser vendido dentro de su Política Comercial.
+
+Cada Modalidad de Comercialización pertenece a una única Política Comercial.
+
+Una misma modalidad conceptual puede repetirse en distintos Productos, por ejemplo, Venta por Unidad puede existir tanto para Facturas como para Chipas. Cada una conserva sus propias reglas comerciales porque pertenece a la Política Comercial de un Producto diferente.
+
+Las modalidades actualmente utilizadas son:
+
+- Venta por Peso.
+- Venta por Unidad.
+
+#### Venta por Peso
+
+La operación puede partir de:
+
+- Un peso solicitado, para obtener el importe correspondiente.
+- Un importe solicitado, para determinar el peso correspondiente.
+
+La cantidad de peso involucrada puede determinar el precio o provocar la aplicación de una condición comercial diferente cuando corresponda.
+
+#### Venta por Unidad
+
+La operación parte de una cantidad de unidades solicitadas.
+
+La cantidad puede determinar el precio aplicable o provocar un cambio de modalidad cuando se alcanza un umbral definido.
+
+Ejemplos conceptuales del dominio:
+
+```text
+Facturas
+1 unidad  → precio individual
+6 unidades → precio especial
+12 unidades → precio especial
+```
+
+```text
+Chipas
+1–5 unidades → venta por unidad
+6 unidades → condición especial
+Más de determinada cantidad → venta por peso
+```
+
+Las reglas concretas de cada modalidad serán definidas posteriormente a partir de los casos reales del negocio y no mediante entidades abstractas que no sean necesarias.
+
+### 4.7 Cliente
 
 Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
@@ -255,7 +305,7 @@ Las ventas del MVP no requerirán identificación del cliente.
 
 La entidad Cliente podrá utilizarse funcionalmente en futuras versiones para representar compradores identificados y habilitar funcionalidades como pedidos online, historial de compras, fidelización, cuenta corriente, entrega a domicilio o reservas.
 
-### 4.7 Venta de Mostrador
+### 4.8 Venta de Mostrador
 
 Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
 
@@ -265,13 +315,13 @@ Una Venta de Mostrador no requiere asociar un Cliente.
 
 La entidad Venta deberá quedar conceptualmente preparada para asociarse opcionalmente a un Cliente en futuras versiones.
 
-### 4.8 Historial comercial
+### 4.9 Historial comercial
 
 Una operación de venta debe conservar las condiciones comerciales aplicables en el momento en que fue registrada.
 
 Modificar posteriormente el precio o las condiciones de un producto no debe alterar ventas históricas.
 
-### 4.9 Comercialización
+### 4.10 Comercialización
 
 El dominio debe permitir representar, como mínimo:
 
@@ -284,7 +334,7 @@ El dominio debe permitir representar, como mínimo:
 
 No se incorporan al MVP otras modalidades no utilizadas actualmente en la operación real de la panadería.
 
-### 4.10 Análisis
+### 4.11 Análisis
 
 Los indicadores y reportes serán información derivada de las operaciones registradas y no deberán convertirse innecesariamente en datos operativos duplicados.
 
@@ -304,7 +354,7 @@ El siguiente paso del Checkpoint 1 es determinar con precisión:
 8. Cómo se incorporará Sucursal en una futura versión sin alterar el concepto de Empresa.
 9. Cómo se gestionará la evolución de Roles y la trazabilidad de las acciones realizadas por Usuarios.
 10. Cómo se modelará la relación futura entre Usuarios y Sucursales.
-11. Cómo se definirán las Condiciones Comerciales y las Reglas de Precio que forman parte de las modalidades de cada Política Comercial.
+11. Cómo se definirán las reglas comerciales de cada Modalidad de Comercialización sin introducir entidades innecesarias.
 
 ---
 
