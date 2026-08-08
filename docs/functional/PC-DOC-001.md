@@ -2,8 +2,8 @@
 ## Documento de Especificación Funcional
 
 **Código:** PC-DOC-001  
-**Versión:** 1.0.0  
-**Estado:** APROBADO  
+**Versión:** 1.1.0  
+**Estado:** EN REVISIÓN  
 **Checkpoint:** 0 – Documentación Base  
 **Fecha:** 8 de agosto de 2026  
 **Proyecto:** PanControl  
@@ -15,6 +15,7 @@
 
 | Versión | Fecha | Estado | Descripción |
 |---|---|---|---|
+| 1.1.0 | 08/08/2026 | EN REVISIÓN | Incorporación de Cliente al modelo conceptual y definición de Venta de Mostrador. |
 | 1.0.0 | 08/08/2026 | APROBADO | Consolidación formal de la documentación base del proyecto y aprobación del Checkpoint 0. |
 
 ---
@@ -197,11 +198,11 @@ Las operaciones importantes deberán registrar el usuario responsable.
 
 ## 5.3 Cliente
 
-El concepto Cliente queda fuera del MVP.
+Cliente forma parte del modelo del dominio, pero queda fuera del alcance funcional del MVP.
 
-No se identificará al comprador en las ventas de mostrador.
+Las ventas del MVP no requerirán identificación del cliente.
 
-El concepto podrá incorporarse posteriormente para funcionalidades como:
+El concepto podrá incorporarse funcionalmente posteriormente para funcionalidades como:
 
 - Pedidos online.
 - Historial de compras.
@@ -210,7 +211,15 @@ El concepto podrá incorporarse posteriormente para funcionalidades como:
 - Entrega a domicilio.
 - Reservas.
 
-## 5.4 Rol
+## 5.4 Venta de Mostrador
+
+Una Venta de Mostrador es una venta realizada a un cliente que no ha sido identificado dentro del sistema.
+
+En el MVP, las ventas habituales de caja serán registradas como Ventas de Mostrador.
+
+Una Venta de Mostrador no requiere asociar un Cliente, aunque la entidad Venta deberá quedar conceptualmente preparada para asociarse a un Cliente en futuras versiones.
+
+## 5.5 Rol
 
 Define los permisos y capacidades de un usuario dentro de una empresa.
 
@@ -223,7 +232,7 @@ Roles iniciales previstos:
 
 La implementación detallada de permisos se definirá en un checkpoint posterior.
 
-## 5.5 Tenant
+## 5.6 Tenant
 
 Un tenant es el espacio independiente de una empresa dentro de una aplicación multiempresa.
 
@@ -231,7 +240,7 @@ Cada empresa constituye un tenant.
 
 Los usuarios únicamente podrán acceder a la información correspondiente a su tenant.
 
-## 5.6 Política Comercial
+## 5.7 Política Comercial
 
 La Política Comercial define las condiciones bajo las cuales un producto puede ser comercializado.
 
@@ -253,11 +262,11 @@ Ejemplos:
 
 La arquitectura deberá permitir futuras reglas comerciales más avanzadas sin necesidad de implementarlas en el MVP.
 
-## 5.7 Datos operativos
+## 5.8 Datos operativos
 
 Información que representa hechos ocurridos durante la operación del negocio.
 
-## 5.8 Información analítica
+## 5.9 Información analítica
 
 Información calculada a partir de los datos operativos para facilitar el análisis y la toma de decisiones.
 
@@ -398,6 +407,8 @@ Incluirá:
 
 Incluirá:
 
+- Venta de Mostrador como modalidad funcional inicial.
+- Preparación conceptual para asociar ventas a un Cliente en futuras versiones.
 - Registro de ventas.
 - Fecha y hora.
 - Usuario responsable.
@@ -575,7 +586,7 @@ Establecer la visión, principios, alcance, arquitectura conceptual y metodolog�
 
 Estado actual:
 
-**APROBADO.**
+**Aprobado en versión 1.0.0; actualización 1.1.0 en revisión.**
 
 ## Checkpoint 1 – Modelo del Dominio
 
@@ -718,7 +729,9 @@ El Checkpoint 0 podrá aprobarse cuando se cumplan todos los siguientes puntos:
 - [x] Definition of Done definida.
 - [x] Roadmap inicial definido.
 - [x] Backlog de evolución creado.
-- [x] Revisión final y aprobación formal.
+- [x] Revisión final y aprobación formal de la versión 1.0.0.
+
+La versión 1.1.0 se encuentra en revisión por incorporar cambios posteriores a la aprobación del Checkpoint 0.
 
 ---
 
@@ -728,8 +741,8 @@ Los siguientes documentos serán creados durante los próximos checkpoints:
 
 | Código | Documento | Estado |
 |---|---|---|
-| PC-DOC-001 | Documento de Especificación Funcional | APROBADO |
-| PC-DOM-001 | Modelo del Dominio | Pendiente |
+| PC-DOC-001 | Documento de Especificación Funcional | En revisión (v1.1.0) |
+| PC-DOM-001 | Modelo del Dominio | En desarrollo (v0.2.0) |
 | PC-DB-001 | Modelo de Datos | Pendiente |
 | PC-API-001 | Especificación de API | Pendiente |
 | PC-UX-001 | Sistema UX/UI | Pendiente |
@@ -753,8 +766,8 @@ PanControl se desarrollará para resolver primero las necesidades reales de una 
 
 # Estado del documento
 
-**PC-DOC-001 – Versión 1.0.0**
+**PC-DOC-001 – Versión 1.1.0**
 
-**Estado actual: APROBADO**
+**Estado actual: EN REVISIÓN**
 
-Este documento constituye la versión aprobada del documento base de PanControl y establece la referencia oficial para el inicio del Checkpoint 1.
+Esta versión propone una actualización del documento base aprobado. No reemplazará a la versión 1.0.0 hasta completar la revisión y aprobación de la versión 1.1.0.
