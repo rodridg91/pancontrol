@@ -1,5 +1,5 @@
 # Functional Documentation
 
-This directory contains approved functional documentation.
+Esta carpeta contiene documentación funcional aprobada.
 
-See `PC-DOC-001.md` for the current approved functional specification.
+Ver `PC-DOC-001.md` para la especificación funcional vigente.
